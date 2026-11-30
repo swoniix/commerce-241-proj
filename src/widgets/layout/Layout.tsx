@@ -4,6 +4,12 @@ export default function Layout() {
   return (
     <>
       <header>
+        <div className="logo">
+          Commerce-241
+        </div>
+        <div className="search">
+          <input type="text" placeholder="Searching..." />
+        </div>
         <nav>
           <Link to="/">Home</Link> |{" "}
           <Link to="/about">About</Link> |{" "}
@@ -14,8 +20,12 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer>
-        Footer program,
-        &copy; ITSTEP KN-P-241,2026
+        <nav>
+          <Link to="/">Home</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contacts</Link>
+        </nav>
+        <div>&copy; ITSTEP 2026</div>
       </footer>
     </>
   )
