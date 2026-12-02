@@ -31,14 +31,14 @@ const sections: ISection[] = [
           {
             id: "maskBlue",
             titleAddon: "Blue",
-            color: "#ddd",
+            color: "#8ea5e1",
             price: 560,
             stock: 20
           },
           {
             id: "maskPurple",
             titleAddon: "Purple",
-            color: "#ddd",
+            color: "#af69c0",
             price: 560,
             stock: 26,
           }
@@ -56,7 +56,7 @@ const sections: ISection[] = [
       },
       {
         id: "pathes",
-        imageUrl: "/pathes.webp",
+        imageUrl: "/patches.webp",
         title: "BIODANCE Hydrogel Eye Patches for Under Eye, Collagen Peptide (60 Count)",
         description: "Under Eye Patches for Wrinkles, Smile Line Patches, Depuffing Eye Mask, Stocking Stuffers, Gifts for Women, Korean Skin Care",
         rating: 4.6,
@@ -66,7 +66,7 @@ const sections: ISection[] = [
       },
       {
         id: "cream",
-        imageUrl: "/cream.webp",
+        imageUrl: "/cream.png",
         title: "Dr.Althea 345 Relief Cream, 0.50 Fl Oz (Ver.2 - Pack of 1)",
         description: "PDRN, Hyaluronic Acid for Instant Hydration, Blemish, Post-Acne Vegan Face Moisturizer with Centella, Non-comedogenic",
         rating: 4.6,

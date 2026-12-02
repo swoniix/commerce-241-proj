@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import type ISection from "../../entities/section/model/ISection";
 import SectionApi from "../../entities/section/api/SectionApi";
-import type IProduct from "../../entities/section/model/IProduct";
+import ProductCard from "../../entities/section/ui/ProductCard";
+import "../../entities/section/ui/Section.css";
 
 export default function Section() {
   const { slug } = useParams()
@@ -33,17 +34,15 @@ export default function Section() {
         : <div>
           <h1>{section.title}</h1>
           <h3>{section.description}</h3>
-          <div className="products-container">
-            {section.products.map(p => <ProductCard key={p.id} product={p} />)}
+          <div className="page-container">
+            <div className="left-block-container">
+
+            </div>
+            <div className="products-container">
+              {section.products.map(p => <ProductCard key={p.id} product={p} />)}
+            </div>
           </div>
         </div>}
   </>;
 }
 
-function ProductCard({ product }: { product: IProduct }) {
-  return <div className="product-card">
-    <div className="product-card-banner">
-      {product.banner && <span>{product.banner}</span>}
-    </div>
-  </div>
-}
