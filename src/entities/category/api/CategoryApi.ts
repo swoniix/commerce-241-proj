@@ -71,4 +71,34 @@ const categories: ICategory[] = [
       },
     ],
   },
+  {
+    id: "3",
+    title: "Beauty and personal care",
+    items: [
+      {
+        id: "mask",
+        imageUrl: "/mask.webp",
+        subtitle: "Masks",
+        href: "mask",
+      },
+      {
+        id: "showergel",
+        imageUrl: "/public/showergel.webp",
+        subtitle: "Bodycare",
+        href: "bodycare",
+      },
+      {
+        id: "patches",
+        imageUrl: "/patches.webp",
+        subtitle: "EyeCare",
+        href: "patches",
+      },
+      {
+        id: "cream",
+        imageUrl: "/public/cream.png",
+        subtitle: "FaceCare",
+        href: "facecream",
+      },
+    ],
+  },
 ];

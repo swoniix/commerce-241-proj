@@ -4,6 +4,7 @@ import About from "../../pages/About/About";
 import Contact from "../../pages/Contact/Contact";
 import Layout from "../../widgets/layout/Layout";
 import Section from "../../pages/section/Section";
+import NotFound from "../../pages/Not Found/NotFound";
 
 export default function App() {
 
@@ -15,8 +16,9 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
-          
-          <Route path="section/:slug" element={<Section/>} />
+
+          <Route path="section/:slug" element={<Section />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>
