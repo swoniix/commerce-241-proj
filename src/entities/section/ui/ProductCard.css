@@ -2,8 +2,7 @@
   position: relative;
   border: 1px solid #e2e2e2;
   border-radius: 8px;
-  width: 20vw;
-  min-width: 220px;
+  width: 100%;
   padding: 14px;
   box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
@@ -11,6 +10,7 @@
   flex-direction: column;
   background-color: #fff;
   transition: box-shadow 0.2s ease;
+  gap: 10px;
 }
 
 .product-card:hover {
@@ -55,6 +55,11 @@
   gap: 6px;
   height: 22px;
   margin-bottom: 8px;
+}
+
+.product-card i {
+  color: #555;
+  font-size: small;
 }
 
 .color-version {

@@ -4,15 +4,15 @@ export default function Layout() {
   return (
     <>
       <header>
-        <div className="logo">
+        <Link to="" className="logo">
           Commerce-241
-        </div>
+        </Link>
         <div className="search">
           <input type="text" placeholder="Searching..." />
         </div>
         <nav>
-          <Link to="/">Home</Link> |{" "}
-          <Link to="/about">About</Link> |{" "}
+          <Link to="/">Home</Link> {" "}
+          <Link to="/about">About</Link> {" "}
           <Link to="/contact">Contact</Link>
         </nav>
       </header>

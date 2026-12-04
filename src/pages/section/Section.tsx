@@ -1,48 +1,72 @@
+import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+
 import type ISection from "../../entities/section/model/ISection";
 import SectionApi from "../../entities/section/api/SectionApi";
-import ProductCard from "../../entities/section/ui/ProductCard";
-import "../../entities/section/ui/Section.css";
+import type IProduct from "../../entities/section/model/IProduct";
+import type ICategory from "../../entities/category/model/ICategory";
+import type ICategoryItem from "../../entities/category/model/ICategoryItem";
 
-export default function Section() {
-  const { slug } = useParams()
-  const [section, setSection] = useState<ISection>()
-  const [isLoading, setLoading] = useState<boolean>(true)
+import './ui/Section.css';
+import CategoryApi from "../../entities/category/api/CategoryApi";
+import ProductCard from "../../entities/section/ui/ProductCard";
+
+export default function Selection() {
+  const { slug } = useParams();
+  const [section, setSection] = useState<ISection>();
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [categories, setCategories] = useState<ICategory[]>([]);
 
   useEffect(() => {
+    CategoryApi.getAll().then(setCategories);
     if (slug) {
-      setLoading(true)
-      SectionApi.getBySlug(slug)
+      setIsLoading(true);
+      SectionApi
+        .getBySlug(slug)
         .then(setSection)
         .catch(_ => {
-          setSection(undefined)
+          setSection(undefined);
         })
-        .finally(() => setLoading(false));
+        .finally(() => setIsLoading(false));
     }
     else {
-      setSection(undefined)
-      setLoading(false)
+      setSection(undefined);
+      setIsLoading(false);
     }
+
   }, []);
-
-
   return <>
-    {slug}
-    {isLoading ? <p>Loading..</p>
-      : !section ? <p>Not Found</p>
-        : <div>
-          <h1>{section.title}</h1>
-          <h3>{section.description}</h3>
-          <div className="page-container">
-            <div className="left-block-container">
+    {isLoading ? <p>Loading...</p>
+      : !section ? <p>Section not found</p>
+        : <div className="selection-layout">
+          <aside className="sidebar">
+            <h2 className="results-title">{section.title}</h2>
+            <p className="results-subtitle">{section.description}</p>
+          </aside>
 
+          <section className="selection-content">
+            <div className="other-sections">
+              <h2 className="other-sections__title">Other sections</h2>
+              <div className="other-sections__grid">
+                {categories
+                  .reduce((acc: ICategoryItem[], ctg) => [...acc, ...ctg.items], [])
+                  .filter(item => item.href !== slug)
+                  .map(item => (<Link key={item.href} className="other-sections__item" to={`/section/${item.href}`}>
+                    <div className="other-sections__img">
+                      <img src={item.imageUrl} alt={item.subtitle} loading="lazy" />
+                    </div>
+                    <span className="other-sections__name">{item.subtitle}</span>
+                  </Link>
+                  ))}
+              </div>
             </div>
-            <div className="products-container">
-              {section.products.map(p => <ProductCard key={p.id} product={p} />)}
+
+            <div className="product-grid">
+              {section.products?.map((product: IProduct) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
             </div>
-          </div>
+          </section>
         </div>}
   </>;
 }
-
