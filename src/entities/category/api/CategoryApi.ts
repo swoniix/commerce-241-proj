@@ -101,4 +101,64 @@ const categories: ICategory[] = [
       },
     ],
   },
+  {
+    id: "4",
+    title: "Level up your PC hereLevel up your PC here",
+    items: [
+      {
+        id: "laptops",
+        imageUrl: "/laptops4.jpg",
+        subtitle: "Laptops",
+        href: "laptops",
+      },
+      {
+        id: "pcs",
+        imageUrl: "/PCs4.jpg",
+        subtitle: "PCs",
+        href: "pcs",
+      },
+      {
+        id: "hd4",
+        imageUrl: "/HD4.jpg",
+        subtitle: "Hard Drives",
+        href: "hd",
+      },
+      {
+        id: "monitor",
+        imageUrl: "/Monics4.jpg",
+        subtitle: "Monitors",
+        href: "monitor",
+      },
+    ],
+  },
+  {
+    id: "5",
+    title: "Curate your spaceCurate your space",
+    items: [
+      {
+        id: "candels",
+        imageUrl: "/candles5.jpg",
+        subtitle: "Candels",
+        href: "candels",
+      },
+      {
+        id: "pillow",
+        imageUrl: "/pillow5.jpg",
+        subtitle: "Stylish pillows",
+        href: "pcs",
+      },
+      {
+        id: "garden",
+        imageUrl: "/garden5.jpg",
+        subtitle: "Indoor gardening",
+        href: "garden",
+      },
+      {
+        id: "organization",
+        imageUrl: "/organization.jpg",
+        subtitle: "Storage organization",
+        href: "organization",
+      },
+    ],
+  },
 ];

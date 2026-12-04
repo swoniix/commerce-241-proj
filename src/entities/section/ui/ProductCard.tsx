@@ -33,7 +33,6 @@ export default function ProductCard({ product }: { product: IProduct }) {
           <div className="product-card-price">{product.versions[0].price} uah</div>
         )}
       </div>
-
     </div >
   );
 }
