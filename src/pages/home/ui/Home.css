@@ -1,8 +1,9 @@
 .category-container {
+  margin-top: 30px;
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 20px;
 }
 
 .category-block {
@@ -10,15 +11,16 @@
   border-radius: 15px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: 300px;
-  height: 370px;
+  width: 340px;
+  height: 420px;
   flex-shrink: 0;
   padding: 10px;
   margin-bottom: 20px;
 }
 
 .category-block h2 {
-  font-size: large;
+  font-weight: 700;
+  font-size: x-large;
   grid-column: span 2;
   margin-top: 5px;
 }
@@ -31,8 +33,12 @@
 }
 
 .category-item img {
-  width: 130px;
-  height: 130px;
+  width: 150px;
+  height: 150px;
   border-radius: 10px;
   padding: 5px;
+}
+
+.subtitle {
+  font-size: 80%;
 }

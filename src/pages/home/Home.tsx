@@ -13,8 +13,6 @@ export default function Home() {
 
   return (
     <>
-      <h1>Explore new stuff!!</h1>
-      <p>blah blah blah</p>
       <div className="category-container">
         {categories.map((ctg) => (
           <div key={ctg.title} className="category-block">
@@ -23,7 +21,7 @@ export default function Home() {
               <div key={item.subtitle} className="category-item">
                 <Link to={`/section/${item.href}`}>
                   <img src={item.imageUrl} alt={item.subtitle} />
-                  <span>{item.subtitle}</span>
+                  <span className="subtitle">{item.subtitle}</span>
                 </Link>
               </div>
             ))}

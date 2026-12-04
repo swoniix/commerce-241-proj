@@ -33,16 +33,15 @@ body {
   border: none;
 }
 
+
 header {
-  background-color: rgb(29, 43, 30);
+  background: linear-gradient(90deg, #054639 0%, #014c33 45%, #046a54 100%);
   color: aliceblue;
-  padding: 1rem;
+  padding: 0.7rem;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
-  border: none !important;
-  outline: none !important;
-  box-shadow: none !important;
+  align-items: center;
+  gap: 5rem;
 }
 
 header nav {
@@ -61,13 +60,73 @@ header nav a:hover {
   color: #d1d5db;
 }
 
+.search {
+  flex: 1;
+  display: flex;
+  width: 60%;
+  cursor: pointer;
+
+}
+
+.search:hover,
+.search:focus-within {
+  box-shadow: 0 2px 8px 1px rgba(0, 0, 0, 0.45);
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+}
+
+.search-select {
+  border-radius: 6px 0 0 6px;
+  background-color: #d1d5db;
+  width: 50px;
+  padding: 5px;
+}
+
+.search-btn {
+  width: 50px;
+  border: rgb(214, 95, 150);
+  border-radius: 0 5px 5px 0;
+  background-color: #a91d72;
+}
+
+.search-btn:hover {
+  background-color: #8e165f;
+}
+
+.header-bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 7px;
+  background: linear-gradient(90deg, #046a54 0%, #014c33 55%, #054639 100%);
+  color: whitesmoke;
+}
+
+.header-bottom a {
+  text-decoration: none;
+  color: whitesmoke;
+}
+
+.all-btn {
+  width: 50px;
+  border: none;
+  background: none;
+  color: whitesmoke;
+  padding: 0;
+  margin: 0;
+}
+
 main {
   flex: 1;
   margin: 0 1vw;
 }
 
 footer {
-  background-color: rgb(16, 39, 6);
+  background-color: rgb(6, 39, 31);
   color: whitesmoke;
   display: flex;
   flex-direction: column;
