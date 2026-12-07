@@ -1,0 +1,41 @@
+.container-page-prof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgb(202, 202, 202);
+  border-radius: 1em;
+  margin: 2rem auto;
+  padding: 2em;
+  width: 320px;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 10px 25px rgba(18, 76, 49, 0.18);
+}
+
+.prof-img {
+  width: 200;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(135deg, rgb(135, 203, 163), #185637) border-box;
+}
+
+.button-out {
+  width: 100px;
+  height: auto;
+  margin-top: 2em;
+  border: 1px solid rgb(18, 76, 49);
+  background-color: rgb(19, 74, 47);
+  border-radius: 8px;
+  color: snow;
+  font-variant: small-caps;
+  padding: .25em .5em;
+  font-size: larger;
+}
+
+.button-out:hover {
+  color: snow;
+  background-color: rgb(149, 13, 13);
+}

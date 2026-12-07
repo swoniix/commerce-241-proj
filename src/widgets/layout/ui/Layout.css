@@ -145,3 +145,22 @@ footer nav a {
   color: whitesmoke;
   text-decoration: none;
 }
+
+.busy-wrapper {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(145, 188, 189, 0.163);
+  /*дальше -- ближе */
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.busy-wrapper img {
+  width: 250px;
+  height: 230px;
+}

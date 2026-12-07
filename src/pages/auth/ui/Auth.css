@@ -1,0 +1,40 @@
+.auth-input {
+  display: block;
+  margin-bottom: 1rem;
+  padding: 0.5em;
+  width: 250px;
+}
+
+.auth-page-container {
+  border: 1px solid rgb(18, 76, 49);
+  border-radius: 1em;
+  margin: 2rem auto;
+  padding: 2em;
+  width: 320px;
+  max-width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 10px 25px rgba(18, 76, 49, 0.18);
+}
+
+.auth-page-container h1 {
+  margin: 0;
+  padding: 0 0 1em 0;
+}
+
+.form-button {
+  border: 1px solid rgb(18, 76, 49);
+  background-color: rgb(19, 74, 47);
+  border-radius: 8px;
+  color: snow;
+  font-variant: small-caps;
+  padding: .25em .5em;
+  font-size: larger;
+}
+
+.form-button-active:hover {
+  background-color: rgb(128, 28, 77);
+}
+
+.form-button-nonactive {
+  background-color: dimgrey;
+}

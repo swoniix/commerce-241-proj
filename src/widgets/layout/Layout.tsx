@@ -1,7 +1,10 @@
 import { Link, Outlet } from "react-router-dom";
 import { Search } from "lucide-react";
 import './ui/Layout.css';
+import { useContext } from "react";
+import AppContext from "../../features/context/lib/AppContext";
 export default function Layout() {
+  const { isBusy } = useContext(AppContext)
   return (
     <>
       <header className="site-header">
@@ -48,6 +51,7 @@ export default function Layout() {
           <Link to="/">Home</Link> {" "}
           <Link to="/about">About</Link> {" "}
           <Link to="/contact">Contact</Link>
+          <Link to="/auth">Sign up</Link>
         </nav>
       </header >
       <nav className="header-bottom">
@@ -72,6 +76,11 @@ export default function Layout() {
         </nav>
         <div>&copy; ITSTEP 2026</div>
       </footer>
+      {isBusy && <div className="busy-wrapper">
+        <div className="busy-content">
+          <img src="loading.gif" />
+        </div>
+      </div>}
     </>
   )
 }
