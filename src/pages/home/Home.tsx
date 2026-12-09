@@ -1,14 +1,17 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import type ICategory from "../../entities/category/model/ICategory";
 import CategoryApi from "../../entities/category/api/CategoryApi";
 import { Link } from "react-router-dom";
 import './ui/Home.css';
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function Home() {
   const [categories, setCategories] = useState<ICategory[]>([]);
+  const { setBusy } = useContext(AppContext);
 
   useEffect(() => {
-    CategoryApi.getAll().then(setCategories);
+    setBusy(true);
+    CategoryApi.getAll().then(setCategories).finally(() => setBusy(false))
   }, []);
 
   return (

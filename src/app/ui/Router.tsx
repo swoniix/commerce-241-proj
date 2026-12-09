@@ -1,11 +1,12 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "../../widgets/layout/Layout";
 import Home from "../../pages/home/Home";
-import { Contact, Section } from "lucide-react";
 import About from "../../pages/About/About";
 import Auth from "../../pages/auth/Auth";
 import NotFound from "../../pages/Not Found/NotFound";
 import Profile from "../../pages/profile/Profile";
+import Section from "../../pages/section/Section";
+import Contact from "../../pages/Contact/Contact";
 
 export default function Router() {
   return (

@@ -40,8 +40,17 @@ export default function Selection() {
       : !section ? <p>Section not found</p>
         : <div className="selection-layout">
           <aside className="sidebar">
-            <h2 className="results-title">{section.title}</h2>
-            <p className="results-subtitle">{section.description}</p>
+            <div className="sidebar-photo-wrap">
+              <img
+                className="sidebar-photo-card"
+                src="/sidebar.jpg"
+                alt={section.title}
+              />
+              <div className="sidebar-overlay">
+                <h2 className="results-title">{section.title}</h2>
+                <p className="results-subtitle">{section.description}</p>
+              </div>
+            </div>
           </aside>
 
           <section className="selection-content">

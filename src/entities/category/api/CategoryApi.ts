@@ -103,7 +103,7 @@ const categories: ICategory[] = [
   },
   {
     id: "4",
-    title: "Level up your PC hereLevel up your PC here",
+    title: "Level up your PC here",
     items: [
       {
         id: "laptops",
@@ -133,7 +133,7 @@ const categories: ICategory[] = [
   },
   {
     id: "5",
-    title: "Curate your spaceCurate your space",
+    title: "Crate your space",
     items: [
       {
         id: "candels",

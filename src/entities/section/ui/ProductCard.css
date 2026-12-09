@@ -11,8 +11,10 @@
   flex-direction: column;
   background-color: #fff;
   transition: box-shadow 0.2s ease;
-  gap: 10px;
+  gap: 2em;
   overflow: hidden;
+  margin-bottom: 20px;
+  
 }
 
 .product-card:hover {
@@ -112,9 +114,11 @@
 }
 
 .product-card-rating {
-  font-size: 12px;
-  color: #444;
-  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #6b7280;
 }
 
 .product-card-price {

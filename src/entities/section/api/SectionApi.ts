@@ -25,7 +25,7 @@ const sections: ISection[] = [
         title: "BIODANCE Bio-Collagen Real Deep Mask for Hydrating & Plumping (4ea)",
         description: "Overnight Hydrogel Hydrating..",
         rating: 4.5,
-        ratingCnt: 53.400,
+        ratingCnt: 53400,
         salesCnt: 1000000,
         versions: [
           {
@@ -50,7 +50,7 @@ const sections: ISection[] = [
         title: "eos Shea Better Body Lotion- Vanilla Cashmere, 24-Hour Moisture, 16 fl oz",
         description: "Natural Shea Butter & Oil, Whipped Vanilla & Caramel, Lasting Hydration, 100% Vegan & Cruelty-Free, Apply to Dry Skin",
         rating: 4.7,
-        ratingCnt: 93.400,
+        ratingCnt: 93400,
         salesCnt: 98722,
         versions: []
       },
@@ -60,7 +60,7 @@ const sections: ISection[] = [
         title: "BIODANCE Hydrogel Eye Patches for Under Eye, Collagen Peptide (60 Count)",
         description: "Under Eye Patches for Wrinkles, Smile Line Patches, Depuffing Eye Mask, Stocking Stuffers, Gifts for Women, Korean Skin Care",
         rating: 4.6,
-        ratingCnt: 6.900,
+        ratingCnt: 6900,
         salesCnt: 67676,
         versions: []
       },
@@ -70,7 +70,7 @@ const sections: ISection[] = [
         title: "Dr.Althea 345 Relief Cream, 0.50 Fl Oz (Ver.2 - Pack of 1)",
         description: "PDRN, Hyaluronic Acid for Instant Hydration, Blemish, Post-Acne Vegan Face Moisturizer with Centella, Non-comedogenic",
         rating: 4.6,
-        ratingCnt: 25.900,
+        ratingCnt: 25900,
         salesCnt: 30000,
         versions: []
       },
@@ -80,7 +80,7 @@ const sections: ISection[] = [
         title: "Dove Exfoliating Body Scrub, Brown Sugar & Coconut Butter, 15 oz",
         description: "For gentle exfoliation, buffs away dead skin while moisturizing cream leaves skin soft, smooth and radiant.",
         rating: 4.6,
-        ratingCnt: 5.100,
+        ratingCnt: 5100,
         salesCnt: 20000,
         versions: []
       },
@@ -90,7 +90,7 @@ const sections: ISection[] = [
         title: "EQQUALBERRY NAD+ Peptide Boosting Facial Serum, 1.01 fl oz",
         description: "Anti-Aging Serum for Sagging & Crepey Skin, Firming & Lifting for Face, Neck & Hands, NAD+, 14 Peptides, Korean Skincare",
         rating: 4.6,
-        ratingCnt: 5.100,
+        ratingCnt: 5100,
         salesCnt: 20000,
         versions: []
       },
@@ -140,7 +140,7 @@ const sections: ISection[] = [
         description: "",
         rating: 4.4,
         ratingCnt: 800,
-        salesCnt: 4.600,
+        salesCnt: 4600,
         versions: [
           {
             id: "silver",

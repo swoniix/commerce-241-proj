@@ -1,17 +1,18 @@
 import { Link, Outlet } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Search, User } from "lucide-react";
 import './ui/Layout.css';
 import { useContext } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 export default function Layout() {
-  const { isBusy } = useContext(AppContext)
+  const { isBusy, user } = useContext(AppContext)
   return (
     <>
+      <div className="sale-container"> ORDER ONLINE TODAY </div>
       <header className="site-header">
         <Link to="" className="logo">
-          Shop
+          Luma
         </Link>
-        <div className="search">
+        {/* <div className="search">
           <select className="search-select" defaultValue="all" aria-label="Search in">
             <option value="all">All</option>
             <option value="arts">Arts &amp; Crafts</option>
@@ -46,15 +47,34 @@ export default function Layout() {
           <button type="submit" className="search-btn" aria-label="Search">
             <Search size={20} strokeWidth={2.5} />
           </button>
-        </div>
-        <nav>
-          <Link to="/">Home</Link> {" "}
-          <Link to="/about">About</Link> {" "}
-          <Link to="/contact">Contact</Link>
-          <Link to="/auth">Sign up</Link>
+        </div> */}
+        <nav className="nav-center">
+          <Link to="/">Home</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/contact">Contact Us</Link>
+          <Link to="/fq">F&amp;Q</Link>
         </nav>
+        <div className="nav-actions">
+          <Link to="/" ><span className="material-symbols-outlined">search</span></Link> {" "}
+          <Link to="/" >
+            <span className="material-symbols-outlined">
+              favorite
+            </span></Link> {" "}
+          <Link to="/"><span className="material-symbols-outlined">
+            shopping_bag
+          </span></Link>
+          {user ?
+            <Link className="header-nav-link" to="/profile">
+              <img src={user.imageUrl} alt='User' className="nav-user-avatar" />
+            </Link>
+            : <Link className="header-nav-link" to="/auth">
+              <span className="material-symbols-outlined">account_circle</span></Link>}
+
+        </div>
+
+
       </header >
-      <nav className="header-bottom">
+      {/* <nav className="header-bottom">
         <button type="button" className="all-btn">
           ☰ All
         </button>
@@ -64,23 +84,26 @@ export default function Layout() {
         <Link to="/registry">Registry</Link>
         <Link to="/gift-cards">Gift Cards</Link>
         <Link to="/sell">Sell</Link>
-      </nav>
-      <main>
+      </nav> */}
+      < main >
         <Outlet />
-      </main>
+      </main >
       <footer>
         <nav>
           <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contacts</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/contact">Contact Us</Link>
+          <Link to="/fq">F&amp;Q</Link>
         </nav>
         <div>&copy; ITSTEP 2026</div>
       </footer>
-      {isBusy && <div className="busy-wrapper">
-        <div className="busy-content">
-          <img src="loading.gif" />
+      {
+        isBusy && <div className="busy-wrapper">
+          <div className="busy-content">
+            <img src="loading.gif" />
+          </div>
         </div>
-      </div>}
+      }
     </>
   )
 }

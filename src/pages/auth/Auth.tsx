@@ -4,10 +4,12 @@ import UserApi from "../../entities/user/api/UserApi";
 import AppContext from "../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
 import { ButtonTypes, SiteButton } from "../../features/site_button/SiteButton";
+import UserService from "../../entities/user/lib/UserService";
 
 export default function Auth() {
   // вилучаємо дані з контексту
   const { user, setUser, setBusy } = useContext(AppContext)
+  
   const navigate = useNavigate();
   useEffect(() => {
     if (user) {
@@ -17,6 +19,7 @@ export default function Auth() {
   //form 
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
+  const [isRemember, setRemember] = useState(false);
 
   const isFormValid = login.length > 2 && password.length > 2
 
@@ -25,6 +28,10 @@ export default function Auth() {
     UserApi.authenticate(login, password)
       .then((u) => {
         if (u) {
+          if (isRemember) {
+            //зберігаємо одержані дані до локального сховища
+            UserService.saveLocal(u);
+          }
           setUser(u);
         }
         else {
@@ -43,11 +50,16 @@ export default function Auth() {
       value={login} onChange={e => setLogin(e.target.value)} />
     <input type="password" className="auth-input" placeholder="*********"
       value={password} onChange={e => setPassword(e.target.value)} />
-    {/* <button onClick={isFormValid ? onAuthclick : undefined} className={"form-button " +
-      (isFormValid ? "form-button-active" : "form-button-nonactive")}>Sign up</button> */
-    }
+
+    <div className="auth-input">
+      <input type="checkbox" checked={isRemember} id="remember"
+        onChange={e => setRemember(e.target.checked)} />
+      <label htmlFor="remember">
+        Remember me</label>
+    </div>
+
     <SiteButton buttonType={isFormValid ? ButtonTypes.primary : ButtonTypes.disabled}
-      title="Entering"
+      title="Sign in"
       action={isFormValid ? onAuthclick : undefined} />
   </div>
 }
