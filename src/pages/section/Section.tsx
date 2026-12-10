@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import type ISection from "../../entities/section/model/ISection";
 import SectionApi from "../../entities/section/api/SectionApi";
@@ -16,6 +17,9 @@ export default function Selection() {
   const [section, setSection] = useState<ISection>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [categories, setCategories] = useState<ICategory[]>([]);
+  const categoriesListRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   useEffect(() => {
     CategoryApi.getAll().then(setCategories);
@@ -35,6 +39,36 @@ export default function Selection() {
     }
 
   }, []);
+
+  useEffect(() => {
+    const list = categoriesListRef.current;
+    if (!list) return;
+
+    const updateScrollButtons = () => {
+      setCanScrollLeft(list.scrollLeft > 0);
+      setCanScrollRight(list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
+    };
+
+    updateScrollButtons();
+    list.addEventListener("scroll", updateScrollButtons);
+    const resizeObserver = new ResizeObserver(updateScrollButtons);
+    resizeObserver.observe(list);
+    window.addEventListener("resize", updateScrollButtons);
+
+    return () => {
+      list.removeEventListener("scroll", updateScrollButtons);
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateScrollButtons);
+    };
+  }, [categories, isLoading, section]);
+
+  const scrollCategories = (direction: -1 | 1) => {
+    const list = categoriesListRef.current;
+    if (!list) return;
+
+    list.scrollBy({ left: direction * list.clientWidth * 0.8, behavior: "smooth" });
+  };
+
   return <>
     {isLoading ? <p>Loading...</p>
       : !section ? <p>Section not found</p>
@@ -55,18 +89,39 @@ export default function Selection() {
 
           <section className="selection-content">
             <div className="other-sections">
-              <h2 className="other-sections__title">Other sections</h2>
-              <div className="other-sections__grid">
-                {categories
-                  .reduce((acc: ICategoryItem[], ctg) => [...acc, ...ctg.items], [])
-                  .filter(item => item.href !== slug)
-                  .map(item => (<Link key={item.href} className="other-sections__item" to={`/section/${item.href}`}>
-                    <div className="other-sections__img">
-                      <img src={item.imageUrl} alt={item.subtitle} loading="lazy" />
-                    </div>
-                    <span className="other-sections__name">{item.subtitle}</span>
-                  </Link>
-                  ))}
+              <h2 className="other-sections__title"></h2>
+              <div className="other-sections__carousel">
+                <button
+                  className="other-sections__scroll-button"
+                  type="button"
+                  aria-label="Прокрутити категорії ліворуч"
+                  disabled={!canScrollLeft}
+                  onClick={() => scrollCategories(-1)}
+                >
+                  <ChevronLeft aria-hidden="true" />
+                </button>
+                <div className="other-sections__grid" ref={categoriesListRef}>
+                  {categories
+                    .reduce((acc: ICategoryItem[], ctg) => [...acc, ...ctg.items], [])
+                    .filter(item => item.href !== slug)
+                    .map(item => (
+                      <Link key={item.href} className="other-sections__item" to={`/section/${item.href}`}>
+                        <div className="other-sections__img">
+                          <img src={item.imageUrl} alt={item.subtitle} loading="lazy" />
+                        </div>
+                        <span className="other-sections__name">{item.subtitle}</span>
+                      </Link>
+                    ))}
+                </div>
+                <button
+                  className="other-sections__scroll-button"
+                  type="button"
+                  aria-label="to right"
+                  disabled={!canScrollRight}
+                  onClick={() => scrollCategories(1)}
+                >
+                  <ChevronRight aria-hidden="true" />
+                </button>
               </div>
             </div>
 

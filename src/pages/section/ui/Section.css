@@ -159,6 +159,7 @@
 .selection-content {
   min-width: 0;
   flex: 3;
+
 }
 
 .product-colors {
@@ -215,16 +216,58 @@
 
 .other-sections .other-sections__grid {
   display: flex;
+  min-width: 0;
   gap: 16px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  box-sizing: border-box;
+  padding: 0 16px 8px;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
 
+.other-sections__carousel {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: start;
+  /* gap: 10px; */
+  padding: 5px;
+  background-color: snow;
+  border-radius: 12px;
+}
+
+.other-sections__scroll-button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  margin-top: 37px;
+  padding: 0;
+  place-items: center;
+  color: #232f3e;
+  background: #fff;
+  border: 1px solid #d5d9d9;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 18%);
+  cursor: pointer;
+}
+
+.other-sections__scroll-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.other-sections__scroll-button:hover {
+  background: #f7fafa;
+}
+
+.other-sections__scroll-button:focus-visible {
+  outline: 2px solid #007185;
+  outline-offset: 2px;
+}
+
 .other-sections .other-sections__item {
   flex: 0 0 110px;
+  width: 110px;
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
