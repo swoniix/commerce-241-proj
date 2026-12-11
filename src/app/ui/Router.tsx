@@ -7,12 +7,16 @@ import NotFound from "../../pages/Not Found/NotFound";
 import Profile from "../../pages/profile/Profile";
 import Section from "../../pages/section/Section";
 import Contact from "../../pages/Contact/Contact";
+import type IToast from "../../features/toast/model/IToast";
 
-export default function Router() {
-  return (
+
+export default function Router(
+  { toastQueue, setToastQueue }:
+    { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }) {
+  return <>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Layout />}>
+        <Route path="/" element={<Layout toastQueue={toastQueue} setToastQueue={setToastQueue} />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="auth" element={<Auth />} />
@@ -23,5 +27,5 @@ export default function Router() {
         </Route>
       </Routes>
     </BrowserRouter>
-  )
+  </>;
 }

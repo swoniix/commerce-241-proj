@@ -3,6 +3,9 @@ import Base64 from "../../../shared/base64/Base64";
 import type IUser from "../model/IUser";
 // Сервіси - набори методів для спрощення роботи 
 export default class UserService {
+  static restoreLocal(): IUser | undefined {
+    throw new Error("Method not implemented.");
+  }
   static #userKey: string = "user-241"
 
   static saveLocal(user: IUser): void {

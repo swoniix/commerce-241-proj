@@ -178,3 +178,21 @@ footer nav a {
   width: 250px;
   height: 230px;
 }
+
+.toast-message {
+  position: fixed;
+  left: 50%;
+  bottom: 6rem;
+  z-index: 110;
+  max-width: min(24rem, calc(100vw - 3rem));
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: rgb(31, 59, 46);
+  color: whitesmoke;
+  box-shadow: 0 8px 24px rgba(6, 39, 31, 0.25);
+  transform: translateX(-50%);
+}
+
+.toast-message-error {
+  background-color: rgb(122, 31, 43, 0.8);
+}

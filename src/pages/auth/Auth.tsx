@@ -8,7 +8,7 @@ import UserService from "../../entities/user/lib/UserService";
 
 export default function Auth() {
   // вилучаємо дані з контексту
-  const { user, setUser, setBusy } = useContext(AppContext)
+  const { user, setUser, setBusy, addToast } = useContext(AppContext)
   
   const navigate = useNavigate();
   useEffect(() => {
@@ -35,12 +35,12 @@ export default function Auth() {
           setUser(u);
         }
         else {
-          alert("Invalid");
+          addToast({ message: "Invalid login or password", isUrgent: true });
         }
       })
       .catch((err) => {
         console.error(err);
-        alert("Error in transfer data");
+        addToast({ message: "Error connecting to the server", isUrgent: true });
       })
       .finally(() => setBusy(false))
   }

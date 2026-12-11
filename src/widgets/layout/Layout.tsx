@@ -1,10 +1,34 @@
 import { Link, Outlet } from "react-router-dom";
 import { Search, User } from "lucide-react";
 import './ui/Layout.css';
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
-export default function Layout() {
-  const { isBusy, user } = useContext(AppContext)
+import type IToast from "../../features/toast/model/IToast";
+import React from "react";
+export default function Layout(
+  { toastQueue, setToastQueue }:
+    { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }) {
+
+  const { isBusy, user } = useContext(AppContext);
+  const [shownToast, setShownToast] = useState<IToast | undefined>();
+
+  useEffect(() => {
+    // console.log(toastQueue, shownToast);
+    if (toastQueue.length > 0) {
+      if (!shownToast) {
+        let toast = toastQueue[0]
+        setShownToast(toast);
+        setTimeout(
+          () => {
+            setToastQueue((prev) => prev.filter((t => t.id != toast.id))),
+              setShownToast(undefined);
+          },
+          (toastQueue[0].interval ?? 3) * 1000
+        );
+      }
+    }
+  }, [toastQueue])
+
   return (
     <>
       <div className="sale-container"> ORDER ONLINE TODAY </div>
@@ -95,7 +119,9 @@ export default function Layout() {
           <Link to="/contact">Contact Us</Link>
           <Link to="/fq">F&amp;Q</Link>
         </nav>
-        <div>&copy; ITSTEP 2026</div>
+        <div className="footer-bottom">
+          Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
+        </div>
       </footer>
       {
         isBusy && <div className="busy-wrapper">
@@ -104,6 +130,13 @@ export default function Layout() {
           </div>
         </div>
       }
+      {shownToast && <div className={`toast-message${shownToast.isUrgent ? " toast-message-error" : ""}`}
+        role={shownToast.isUrgent ? "alert" : "status"}
+        aria-live={shownToast.isUrgent ? "assertive" : "polite"}
+      >
+        {shownToast.message}
+      </div>}
     </>
   )
 }
+
