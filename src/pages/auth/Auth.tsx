@@ -28,7 +28,7 @@ export default function Auth() {
   const validateLogin = (value: string): string => {
     if (!value) return "Login is required";
 
-    // Only letters and numbers are allowed.
+    // Only letters and numbers are allowed
     if (!/^[\p{L}\p{N}]+$/u.test(value)) {
       return "Use only letters and numbers, without spaces";
     }
@@ -42,11 +42,9 @@ export default function Auth() {
     if (!/\p{Lu}/u.test(value)) return "Add an uppercase letter";
     if (!/\p{N}/u.test(value)) return "Add a number";
     if (!/[^\p{L}\p{N}\s]/u.test(value)) return "Add a special character";
-
     return "";
   };
 
-  // Keep errors hidden until the user leaves the field.
   const loginError = loginTouched ? validateLogin(login) : "";
   const passwordError = passwordTouched ? validatePassword(password) : "";
 
