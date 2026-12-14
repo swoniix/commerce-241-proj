@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import ChevronLeft from "lucide-react/icons/chevron-left";
+import ChevronRight from "lucide-react/icons/chevron-right";
 
 import type ISection from "../../entities/section/model/ISection";
 import SectionApi from "../../entities/section/api/SectionApi";
@@ -83,6 +84,7 @@ export default function Selection() {
               <div className="sidebar-overlay">
                 <h2 className="results-title">{section.title}</h2>
                 <p className="results-subtitle">{section.description}</p>
+                
               </div>
             </div>
           </aside>

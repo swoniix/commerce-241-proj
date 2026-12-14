@@ -32,6 +32,7 @@ const sections: ISection[] = [
             id: "maskBlue",
             titleAddon: "Blue",
             color: "#8ea5e1",
+            imgUrl: "/mask.webp",
             price: 560,
             stock: 20
           },
@@ -39,6 +40,7 @@ const sections: ISection[] = [
             id: "maskPurple",
             titleAddon: "Purple",
             color: "#af69c0",
+            imgUrl: "/mask.webp",
             price: 560,
             stock: 26,
           }
@@ -52,7 +54,15 @@ const sections: ISection[] = [
         rating: 4.7,
         ratingCnt: 93400,
         salesCnt: 98722,
-        versions: []
+        versions: [
+          {
+            id: "shower-gel-standard",
+            titleAddon: "Standard",
+            imgUrl: "/showergel.webp",
+            price: 420,
+            stock: 25,
+          }
+        ]
       },
       {
         id: "pathes",
@@ -62,7 +72,15 @@ const sections: ISection[] = [
         rating: 4.6,
         ratingCnt: 6900,
         salesCnt: 67676,
-        versions: []
+        versions: [
+          {
+            id: "patches-standard",
+            titleAddon: "60 Count",
+            imgUrl: "/patches.webp",
+            price: 790,
+            stock: 18,
+          }
+        ]
       },
       {
         id: "cream",
@@ -72,7 +90,15 @@ const sections: ISection[] = [
         rating: 4.6,
         ratingCnt: 25900,
         salesCnt: 30000,
-        versions: []
+        versions: [
+          {
+            id: "cream-standard",
+            titleAddon: "0.50 fl oz",
+            imgUrl: "/cream.png",
+            price: 620,
+            stock: 30,
+          }
+        ]
       },
       {
         id: "scrub",
@@ -82,7 +108,15 @@ const sections: ISection[] = [
         rating: 4.6,
         ratingCnt: 5100,
         salesCnt: 20000,
-        versions: []
+        versions: [
+          {
+            id: "scrub-standard",
+            titleAddon: "15 oz",
+            imgUrl: "/scrub.webp",
+            price: 450,
+            stock: 22,
+          }
+        ]
       },
       {
         id: "serum",
@@ -92,7 +126,15 @@ const sections: ISection[] = [
         rating: 4.6,
         ratingCnt: 5100,
         salesCnt: 20000,
-        versions: []
+        versions: [
+          {
+            id: "serum-standard",
+            titleAddon: "1.01 fl oz",
+            imgUrl: "/serum.webp",
+            price: 980,
+            stock: 16,
+          }
+        ]
       },
     ],
   },
@@ -114,12 +156,14 @@ const sections: ISection[] = [
           {
             id: "silver",
             titleAddon: "silver",
+            imgUrl: "/laptop1.webp",
             price: 16000,
             stock: 48
           },
           {
             id: "black",
             titleAddon: "black",
+            imgUrl: "/laptop1.webp",
 
             price: 16000,
             stock: 26,
@@ -127,6 +171,7 @@ const sections: ISection[] = [
           {
             id: "black",
             titleAddon: "black",
+            imgUrl: "/laptop1.webp",
 
             price: 17000,
             stock: 26,
@@ -145,12 +190,14 @@ const sections: ISection[] = [
           {
             id: "silver",
             titleAddon: "silver",
+            imgUrl: "/laptop2.webp",
             price: 16000,
             stock: 48
           },
           {
             id: "black",
             titleAddon: "black",
+            imgUrl: "/laptop2.webp",
 
             price: 16000,
             stock: 26,
@@ -170,6 +217,7 @@ const sections: ISection[] = [
             id: "silver",
             titleAddon: "silver",
             color: "#b1b1b1",
+            imgUrl: "/mac1.webp",
             price: 24000,
             stock: 48
           },
@@ -177,6 +225,7 @@ const sections: ISection[] = [
             id: "black",
             titleAddon: "black",
             color: "#222222",
+            imgUrl: "/mac1.webp",
             price: 25000,
             stock: 26,
           }

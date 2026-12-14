@@ -1,5 +1,4 @@
 import { Link, Outlet } from "react-router-dom";
-import { Search, User } from "lucide-react";
 import './ui/Layout.css';
 import { useContext, useEffect, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
@@ -9,7 +8,9 @@ export default function Layout(
   { toastQueue, setToastQueue }:
     { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }) {
 
-  const { isBusy, user } = useContext(AppContext);
+  const { isBusy, user, activeCart: contextCart } = useContext(AppContext);
+  const cart = contextCart ?? { items: [], price: 0 };
+  const cartCount = cart.items.reduce((total, item) => total + item.quantity, 0);
   const [shownToast, setShownToast] = useState<IToast | undefined>();
 
   useEffect(() => {
@@ -84,16 +85,22 @@ export default function Layout(
             <span className="material-symbols-outlined">
               favorite
             </span></Link> {" "}
-          <Link to="/"><span className="material-symbols-outlined">
-            shopping_bag
-          </span></Link>
+          <Link to="/cart" aria-label="Shopping cart">
+            <span className="nav-cart-link"
+              title={cart.items.length === 0
+                ? "Cart is empty"
+                : `In basket: ${cartCount} items, total ${cart.price} UAH`}
+            >
+              <span className="material-symbols-outlined">shopping_bag</span>
+              <span className="cart-count">{cartCount}</span>
+            </span>
+          </Link>
           {user ?
             <Link className="header-nav-link" to="/profile">
               <img src={user.imageUrl} alt='User' className="nav-user-avatar" />
             </Link>
             : <Link className="header-nav-link" to="/auth">
               <span className="material-symbols-outlined">account_circle</span></Link>}
-
         </div>
 
 
@@ -130,12 +137,14 @@ export default function Layout(
           </div>
         </div>
       }
-      {shownToast && <div className={`toast-message${shownToast.isUrgent ? " toast-message-error" : ""}`}
-        role={shownToast.isUrgent ? "alert" : "status"}
-        aria-live={shownToast.isUrgent ? "assertive" : "polite"}
-      >
-        {shownToast.message}
-      </div>}
+      {
+        shownToast && <div className={`toast-message${shownToast.isUrgent ? " toast-message-error" : ""}`}
+          role={shownToast.isUrgent ? "alert" : "status"}
+          aria-live={shownToast.isUrgent ? "assertive" : "polite"}
+        >
+          {shownToast.message}
+        </div>
+      }
     </>
   )
 }
