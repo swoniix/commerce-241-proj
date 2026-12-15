@@ -37,11 +37,11 @@ export default function Auth() {
   };
 
   const validatePassword = (value: string): string => {
-    if (value.length < 8) return "Password must be at least 8 characters";
-    if (!/\p{Ll}/u.test(value)) return "Add a lowercase letter";
-    if (!/\p{Lu}/u.test(value)) return "Add an uppercase letter";
-    if (!/\p{N}/u.test(value)) return "Add a number";
-    if (!/[^\p{L}\p{N}\s]/u.test(value)) return "Add a special character";
+    if (value.length < 3) return "Password must be at least 8 characters";
+    // if (!/\p{Ll}/u.test(value)) return "Add a lowercase letter";
+    // if (!/\p{Lu}/u.test(value)) return "Add an uppercase letter";
+    // if (!/\p{N}/u.test(value)) return "Add a number";
+    // if (!/[^\p{L}\p{N}\s]/u.test(value)) return "Add a special character";
     return "";
   };
 

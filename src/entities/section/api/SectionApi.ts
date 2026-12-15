@@ -95,7 +95,7 @@ const sections: ISection[] = [
             id: "cream-standard",
             titleAddon: "0.50 fl oz",
             imgUrl: "/cream.png",
-            price: 620,
+            price: 250,
             stock: 30,
           }
         ]

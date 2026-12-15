@@ -1,10 +1,47 @@
 import { useContext } from "react"
 import AppContext from "../../features/context/lib/AppContext"
 import "./ui/Cart.css"
+import type ICartItem from "../../entities/cart/model/ICartItem";
+import CartService from "../../entities/cart/lib/CartService";
+import type ICart from "../../entities/cart/model/ICart";
+import { SiteButton } from "../../features/site_button/SiteButton";
 export default function Cart() {
-  const { activeCart } = useContext(AppContext)
+  const { activeCart, setActiveCart } = useContext(AppContext)
+
+  const decClick = (ci: ICartItem) => {
+    if (ci.quantity <= 1) return;
+    let newCart = { ...activeCart }//clone
+    newCart.items.find(item => item.id == ci.id)!.quantity--;
+    CartService.calcPrices(newCart);
+    setActiveCart(newCart);
+  };
+
+  const incClick = (ci: ICartItem) => {
+    if (ci.quantity >= ci.productVersion.stock) return;
+    let newCart = { ...activeCart }; // clone
+    newCart.items.find(item => item.id == ci.id)!.quantity++;
+    CartService.calcPrices(newCart);
+    setActiveCart(newCart);
+  };
+
+  const delClick = (ci: ICartItem) => {
+    if (!confirm("Do you really want to delete this item?")) return;
+
+    const newCart: ICart = {
+      ...activeCart,
+      items: activeCart.items.filter(item => item.id !== ci.id),
+    };
+
+    CartService.calcPrices(newCart);
+    setActiveCart(newCart);
+  };
+
+  const fullPrice = activeCart.items.reduce(
+    (acc, ci) => acc + ci.quantity * ci.productVersion.price, 0
+  )
+
   return <>
-    <h1>Basket</h1>
+    <h1>CheckOut</h1>
     {activeCart.items.length === 0
       ? <h2>Ви поки що не додали товарів до кошику</h2>
       : <div className="cart-page-container">
@@ -12,7 +49,7 @@ export default function Cart() {
           <div className="cart-content-title">
             <div className="cart-col-1">Product</div>
             <div className="cart-col-2">Details</div>
-            <div className="cart-col-3">Price</div>
+            <div className="cart-col-3">Price (uah)</div>
             <div className="cart-col-4">Count</div>
             <div className="cart-col-5">Price</div>
             <div className="cart-col-6"></div>
@@ -25,24 +62,54 @@ export default function Cart() {
               <h3>{ci.productVersion.product?.title} {ci.productVersion.titleAddon}</h3>
               <p>{ci.productVersion.product?.description} {ci.productVersion.descriptionAddon}</p>
             </div>
-            <div className="cart-col-3">Price</div>
-            <div className="cart-col-4">Count</div>
-            <div className="cart-col-5">Price</div>
-            <div className="cart-col-6"></div>
+            <div className="cart-col-3">
+              {ci.productVersion.price}
+            </div>
+            <div className="cart-col-4">
+              <div onClick={() => decClick(ci)} className={"quantity-button quantity-button-" + (ci.quantity <= 1 ? "disabled" : "enabled")}>-</div>
+              <div className="quantity">{ci.quantity}</div>
+              <div onClick={() => incClick(ci)} className={"quantity-button quantity-button-" + (ci.quantity >= ci.productVersion.stock ? "disabled" : "enabled")}>+</div>
+            </div>
+            <div className="cart-col-5">{(ci.price < ci.productVersion.price * ci.quantity)
+              && <s className="strike-price">{ci.productVersion.price * ci.quantity}</s>}
+              {ci.price}</div>
+            <div onClick={() => delClick(ci)} className="cart-col-6"><span title="delete item" className="material-symbols-outlined remove-cart-item">
+              delete
+            </span></div>
           </div>)}
         </div>
+
+
         <div className="cart-summary">
           <h2>Order summary</h2>
-          <p>Items: {activeCart.items.reduce((count, item) => count + item.quantity, 0)}</p>
-          <p>Total: {activeCart.price} UAH</p>
+          <div className="cart-summary-row cart-summary-subtotal">
+            <span>Hole price:</span>
+            <span>{fullPrice}</span>
+          </div>
+          <div className="cart-summary-discount">
+            <span>Discount: </span>
+            <span>{fullPrice}</span>
+          </div>
+          <div className='cart-summary-delivery'>
+            <span>Delivery</span>
+            <span>{ }</span>
+          </div>
+          <div className="cart-summary-roe cart-summary-price">
+            <span>Summary price</span>
+            <span>{activeCart.price}</span>
+          </div>
+          <SiteButton title="Buy" />
         </div>
+
+        {/* <p>Items: {activeCart.items.reduce((count, item) => count + item.quantity, 0)}</p>
+          <p>Total: {activeCart.price} UAH</p> */}
+
       </div>}
   </>
 }
 
 /*
-Кошик споживача взаємодія користувача та товарів
-
+Кошик споживача взаємодія користувача та товарів 
 2 режими работи з кошиком
 -- авторизованний з взаємодіеє. з Api
 -- неавторизованний зі збереженням локально 

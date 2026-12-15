@@ -8,6 +8,7 @@ import AppContext from "../../../features/context/lib/AppContext";
 import { ButtonTypes, SiteButton } from "../../../features/site_button/SiteButton";
 import { formatSales } from "../lib/formatSales";
 import "./ProductCard.css";
+import CartService from "../../cart/lib/CartService";
 
 export default function ProductCard({ product }: { product: IProduct }) {
   const { activeCart, setActiveCart } = useContext(AppContext);
@@ -45,12 +46,8 @@ export default function ProductCard({ product }: { product: IProduct }) {
           }
         ],
       };
-
-      let cartPrice = 0;
-      for (let ci of newCart.items) {
-        cartPrice += ci.price * ci.quantity;
-      }
-      newCart.price = cartPrice;
+      //счет цен
+      CartService.calcPrices(newCart);
 
       setActiveCart(newCart);
     }
