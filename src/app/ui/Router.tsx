@@ -9,6 +9,7 @@ import Section from "../../pages/section/Section";
 import Contact from "../../pages/Contact/Contact";
 import type IToast from "../../features/toast/model/IToast";
 import Cart from "../../pages/cart/Cart";
+import Product from "../../pages/product/Product";
 
 
 export default function Router(
@@ -24,6 +25,7 @@ export default function Router(
           <Route path="cart" element={<Cart />} />
           <Route path="contact" element={<Contact />} />
           <Route path="profile" element={<Profile />} />
+          <Route path="product/:slug" element={<Product />} />
           <Route path="section/:slug" element={<Section />} />
           <Route path="*" element={<NotFound />} />
         </Route>

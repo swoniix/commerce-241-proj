@@ -1,0 +1,29 @@
+.product-page-container {
+  display: flex;
+  flex-direction: row;
+}
+
+.product-page-left {
+  flex: 1;
+}
+
+.product-page-right {
+  flex: 1;
+}
+
+.pv-container {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.pv-card {
+  background-color: snow;
+  border: 1px solid lightgray;
+  border-radius: 5px;
+  width: 15vw;
+}
+
+.pv-card img {
+  width: 90%;
+}

@@ -5,8 +5,9 @@ import type ICartItem from "../../entities/cart/model/ICartItem";
 import CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
 import { SiteButton } from "../../features/site_button/SiteButton";
+import { Link } from "react-router-dom";
 export default function Cart() {
-  const { activeCart, setActiveCart } = useContext(AppContext)
+  const { activeCart, setActiveCart, addToast } = useContext(AppContext)
 
   const decClick = (ci: ICartItem) => {
     if (ci.quantity <= 1) return;
@@ -36,78 +37,104 @@ export default function Cart() {
     setActiveCart(newCart);
   };
 
+  //new
+  const showToast = (message: string) => {
+    addToast({
+      id: undefined,
+      message,
+      interval: 3,
+      isUrgent: false,
+    });
+  };
+
+  const checkOutClick = () => {
+    if (activeCart.items.length === 0) {
+      showToast("Your cart is empty");
+      return;
+    }
+
+    showToast("Your order is being processed");
+    setActiveCart(CartService.emptyCart);
+  };
+  //
+
   const fullPrice = activeCart.items.reduce(
     (acc, ci) => acc + ci.quantity * ci.productVersion.price, 0
   )
 
   return <>
     <h1>CheckOut</h1>
-    {activeCart.items.length === 0
-      ? <h2>Ви поки що не додали товарів до кошику</h2>
-      : <div className="cart-page-container">
-        <div className="cart-content">
-          <div className="cart-content-title">
-            <div className="cart-col-1">Product</div>
-            <div className="cart-col-2">Details</div>
-            <div className="cart-col-3">Price (uah)</div>
-            <div className="cart-col-4">Count</div>
-            <div className="cart-col-5">Price</div>
-            <div className="cart-col-6"></div>
-          </div>
-          {activeCart.items.map(ci => <div key={ci.id} className="cart-item-row">
-            <div className="cart-col-1">
-              <img src={ci.productVersion.imgUrl} alt={ci.id} />
-            </div>
-            <div className="cart-col-2">
-              <h3>{ci.productVersion.product?.title} {ci.productVersion.titleAddon}</h3>
-              <p>{ci.productVersion.product?.description} {ci.productVersion.descriptionAddon}</p>
-            </div>
-            <div className="cart-col-3">
-              {ci.productVersion.price}
-            </div>
-            <div className="cart-col-4">
-              <div onClick={() => decClick(ci)} className={"quantity-button quantity-button-" + (ci.quantity <= 1 ? "disabled" : "enabled")}>-</div>
-              <div className="quantity">{ci.quantity}</div>
-              <div onClick={() => incClick(ci)} className={"quantity-button quantity-button-" + (ci.quantity >= ci.productVersion.stock ? "disabled" : "enabled")}>+</div>
-            </div>
-            <div className="cart-col-5">{(ci.price < ci.productVersion.price * ci.quantity)
-              && <s className="strike-price">{ci.productVersion.price * ci.quantity}</s>}
-              {ci.price}</div>
-            <div onClick={() => delClick(ci)} className="cart-col-6"><span title="delete item" className="material-symbols-outlined remove-cart-item">
-              delete
-            </span></div>
-          </div>)}
+
+    {activeCart.items.length === 0 ? (
+      <>
+        <h2>Ви поки що не додали товарів до кошику</h2>
+        <Link to="/">Перейти до покупок</Link>
+      </>
+    ) : <div className="cart-page-container">
+      <div className="cart-content">
+        <div className="cart-content-title">
+          <div className="cart-col-1">Product</div>
+          <div className="cart-col-2">Details</div>
+          <div className="cart-col-3">Price (uah)</div>
+          <div className="cart-col-4">Count</div>
+          <div className="cart-col-5">Price</div>
+          <div className="cart-col-6"></div>
         </div>
+        {activeCart.items.map(ci => <div key={ci.id} className="cart-item-row">
+          <div className="cart-col-1">
+            <img src={ci.productVersion.imgUrl} alt={ci.id} />
+          </div>
+          <div className="cart-col-2">
+            <h3>{ci.productVersion.product?.title} {ci.productVersion.titleAddon}</h3>
+            <p>{ci.productVersion.product?.description} {ci.productVersion.descriptionAddon}</p>
+          </div>
+          <div className="cart-col-3">
+            {ci.productVersion.price}
+          </div>
+          <div className="cart-col-4">
+            <div onClick={() => decClick(ci)} className={"quantity-button quantity-button-" + (ci.quantity <= 1 ? "disabled" : "enabled")}>-</div>
+            <div className="quantity">{ci.quantity}</div>
+            <div onClick={() => incClick(ci)} className={"quantity-button quantity-button-" + (ci.quantity >= ci.productVersion.stock ? "disabled" : "enabled")}>+</div>
+          </div>
+          <div className="cart-col-5">{(ci.price < ci.productVersion.price * ci.quantity)
+            && <s className="strike-price">{ci.productVersion.price * ci.quantity}</s>}
+            {ci.price}</div>
+          <div onClick={() => delClick(ci)} className="cart-col-6"><span title="delete item" className="material-symbols-outlined remove-cart-item">
+            delete
+          </span></div>
+        </div>)}
+      </div>
 
 
-        <div className="cart-summary">
-          <h2>Order summary</h2>
-          <div className="cart-summary-row cart-summary-subtotal">
-            <span>Hole price:</span>
-            <span>{fullPrice}</span>
-          </div>
-          <div className="cart-summary-discount">
-            <span>Discount: </span>
-            <span>{fullPrice}</span>
-          </div>
-          <div className='cart-summary-delivery'>
-            <span>Delivery</span>
-            <span>{ }</span>
-          </div>
-          <div className="cart-summary-roe cart-summary-price">
-            <span>Summary price</span>
-            <span>{activeCart.price}</span>
-          </div>
-          <SiteButton title="Buy" />
+      <div className="cart-summary">
+        <h2>Order summary</h2>
+        <div className="cart-summary-row cart-summary-subtotal">
+          <span>Hole price:</span>
+          <span>{fullPrice}</span>
         </div>
+        <div className="cart-summary-discount">
+          <span>Discount: </span>
+          <span>{fullPrice}</span>
+        </div>
+        <div className='cart-summary-delivery'>
+          <span>Delivery</span>
+          <span>{150}</span>
+        </div>
+        <div className="cart-summary-row cart-summary-price">
+          <span>Summary price</span>
+          <span>{activeCart.price}</span>
+        </div>
+        <SiteButton
+          action={checkOutClick} //new
+          title="Buy" />
+      </div>
 
-        {/* <p>Items: {activeCart.items.reduce((count, item) => count + item.quantity, 0)}</p>
+      {/* <p>Items: {activeCart.items.reduce((count, item) => count + item.quantity, 0)}</p>
           <p>Total: {activeCart.price} UAH</p> */}
 
-      </div>}
+    </div>}
   </>
 }
-
 /*
 Кошик споживача взаємодія користувача та товарів 
 2 режими работи з кошиком

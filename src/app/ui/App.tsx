@@ -9,7 +9,6 @@ import CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
 
 
-
 export default function App() {
   const [user, setUser] = useState<IUser | undefined>();
   const [isBusy, setBusy] = useState<boolean>(false);
@@ -27,7 +26,8 @@ export default function App() {
     }
   };
 
-  // при запуску застосунку перевіряємо наявність збережених локальних даних та відновлюємо їх
+  // при запуску застосунку перевіряємо наявність збережених локальних 
+  // даних та відновлюємо їх
   useEffect(() => {
     try {
       setUser(UserService.loadLocal());
@@ -35,7 +35,25 @@ export default function App() {
     catch {
       UserService.deleteLocal();
     }
-  }, [])
+
+    //new
+    try {
+      setCart(CartService.loadLocal() || CartService.emptyCart);
+    }
+    catch {
+      CartService.deleteLocal();
+    }
+    //повернення хуку - дія яка буде виконана при його завершені
+    //для стратового хуку - це дія на завершення застосунку
+    return () => {
+      // alert("Exit and save" + JSON.stringify(cart))
+      // CartService.saveLocal(cart);
+    }
+    //
+  }, []);
+  useEffect(() => {
+    CartService.saveLocal(cart)
+  }, [cart]);
 
   return <AppContext.Provider value={{ activeCart: cart, setActiveCart: setCart, addToast, user, setUser, isBusy, setBusy }}>
     <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />

@@ -71,7 +71,7 @@ export default function Selection() {
   };
 
   return <>
-    {isLoading ? <p>Loading...</p>
+    {isLoading ? <div className="busy-wrapper"><img src="/loading.gif" alt="Loading..." /></div>
       : !section ? <p>Section not found</p>
         : <div className="selection-layout">
           <aside className="sidebar">

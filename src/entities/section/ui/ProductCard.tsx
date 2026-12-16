@@ -37,6 +37,7 @@ export default function ProductCard({ product }: { product: IProduct }) {
           ...activeCart.items,
           {
             id: Math.random().toString(),
+            productId: product.id,
             productVersion: {
               ...product.versions[0],
               product,
@@ -52,6 +53,10 @@ export default function ProductCard({ product }: { product: IProduct }) {
       setActiveCart(newCart);
     }
   };
+
+  const toOptionsClick = () => {
+    navigate(`/product/${product.slug || product.id}`)
+  }
 
   return (
     <div className="product-card">
@@ -107,7 +112,7 @@ export default function ProductCard({ product }: { product: IProduct }) {
         {isInCart ? (
           <SiteButton
             className="product-card-button"
-            title="To cart"
+            title="In cart"
             action={toCartClick}
           />
         ) : product.versions.length === 0 ? (
@@ -125,6 +130,7 @@ export default function ProductCard({ product }: { product: IProduct }) {
           />
         ) : (
           <SiteButton
+            action={toOptionsClick}
             className="product-card-button"
             title="View options"
             buttonType={ButtonTypes.secondary}
