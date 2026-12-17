@@ -4,6 +4,8 @@ import { useContext, useEffect, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 import type IToast from "../../features/toast/model/IToast";
 import React from "react";
+import { CircleAlert, Info } from "lucide-react";
+
 export default function Layout(
   { toastQueue, setToastQueue }:
     { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }) {
@@ -68,7 +70,7 @@ export default function Layout(
             : <Link className="header-nav-link" to="/auth">
               <span className="material-symbols-outlined">account_circle</span></Link>}
         </div>
-        
+
       </header >
       < main >
         <Outlet />
@@ -91,14 +93,28 @@ export default function Layout(
           </div>
         </div>
       }
-      {
-        shownToast && <div className={`toast-message${shownToast.isUrgent ? " toast-message-error" : ""}`}
+      {shownToast && (
+        <div
+          className={`toast-message${shownToast.isUrgent ? " toast-message-error" : ""}`}
           role={shownToast.isUrgent ? "alert" : "status"}
           aria-live={shownToast.isUrgent ? "assertive" : "polite"}
         >
-          {shownToast.message}
+          <div className="toast-heading">
+            <span aria-hidden="true">
+              {shownToast.isUrgent ? (
+                <CircleAlert size={18} aria-hidden="true" />
+              ) : (
+                <Info size={18} aria-hidden="true" />
+              )}
+            </span>
+            <strong>
+              {shownToast.title ?? (shownToast.isUrgent ? "Ошибка" : "Информация")}
+            </strong>
+          </div>
+
+          <div>{shownToast.message}</div>
         </div>
-      }
+      )}
     </>
   )
 }
