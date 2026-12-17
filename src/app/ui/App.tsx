@@ -30,7 +30,7 @@ export default function App() {
   // даних та відновлюємо їх
   useEffect(() => {
     try {
-      setUser(UserService.loadLocal());
+      setUser(UserService.restoreLocal());
     }
     catch {
       UserService.deleteLocal();

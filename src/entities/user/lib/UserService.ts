@@ -2,9 +2,20 @@
 import Base64 from "../../../shared/base64/Base64";
 import type IUser from "../model/IUser";
 // Сервіси - набори методів для спрощення роботи 
+
+
 export default class UserService {
   static restoreLocal(): IUser | undefined {
-    throw new Error("Method not implemented.");
+    const user = UserService.loadLocal();
+    if (user === undefined) return undefined;
+
+    const expirationTime = Number(user.token?.exp);
+    if (!Number.isFinite(expirationTime) || expirationTime <= Date.now()) {
+      UserService.deleteLocal();
+      return undefined;
+    }
+
+    return user;
   }
   static #userKey: string = "user-241"
 
