@@ -54,8 +54,8 @@ export default function App() {
   useEffect(() => {
     CartService.saveLocal(cart)
   }, [cart]);
-
-  return <AppContext.Provider value={{ activeCart: cart, setActiveCart: setCart, addToast, user, setUser, isBusy, setBusy }}>
+  const cartService = new CartService(cart, setCart);
+  return <AppContext.Provider value={{ cartService, activeCart: cart, setActiveCart: setCart, addToast, user, setUser, isBusy, setBusy }}>
     <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
   </AppContext.Provider>;
 }

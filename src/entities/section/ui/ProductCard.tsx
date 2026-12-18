@@ -1,56 +1,35 @@
 import { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Star from "lucide-react/icons/star";
 
 import type IProduct from "../model/IProduct";
-import type ICart from "../../cart/model/ICart";
 import AppContext from "../../../features/context/lib/AppContext";
 import { ButtonTypes, SiteButton } from "../../../features/site_button/SiteButton";
 import { formatSales } from "../lib/formatSales";
 import "./ProductCard.css";
-import CartService from "../../cart/lib/CartService";
 
 export default function ProductCard({ product }: { product: IProduct }) {
-  const { activeCart, setActiveCart } = useContext(AppContext);
+  const { cartService, addToast } = useContext(AppContext);
   const navigate = useNavigate();
   const version = product.versions[0];
-  const isInCart = Boolean(
-    version && activeCart.items.find(i =>
-      i.productId === product.id && i.productVersion.id === version.id
-    )
-  );
+  const productVersion = version ? { ...version, product } : undefined;
+  const isInCart = Boolean(productVersion && cartService?.isInCart(productVersion));
 
   const toCartClick = () => {
-    if (!version) {
+    if (!productVersion || !cartService) return;
+
+    if (isInCart) {
+      navigate('/cart');
       return;
     }
 
-    if (activeCart.items.find(i =>
-      i.productId === product.id && i.productVersion.id === version.id
-    )) {
-      navigate('/cart');
-    }
-    else {
-      const newCart: ICart = {
-        ...activeCart,
-        items: [
-          ...activeCart.items,
-          {
-            id: Math.random().toString(),
-            productId: product.id,
-            productVersion: {
-              ...product.versions[0],
-              product,
-            },
-            quantity: 1,
-            price: product.versions[0].price,
-          }
-        ],
-      };
-      //счет цен
-      CartService.calcPrices(newCart);
-
-      setActiveCart(newCart);
+    if (cartService.addProductVersion(productVersion)) {
+      addToast({
+        id: undefined,
+        message: `${product.title} added to cart`,
+        interval: 3,
+        isUrgent: false,
+      });
     }
   };
 
@@ -58,15 +37,23 @@ export default function ProductCard({ product }: { product: IProduct }) {
     navigate(`/product/${product.slug || product.id}`)
   }
 
+
+  const prices = product.versions.map(version => version.price)
+  const minPrice = Math.min(...prices)
+  const maxPrice = Math.max(...prices) //...prices - диапозон цен 1 продукта
+  const priceText = minPrice === maxPrice
+    ? `${minPrice}`
+    : `${minPrice}-${maxPrice}`;
+
   return (
     <div className="product-card">
       <div className="product-card-banner">
         {product.banner && <span>{product.banner}</span>}
       </div>
 
-      <div className="products-card-img">
+      <Link className="products-card-img" to={`/product/${product.slug || product.id}`} >
         <img src={product.imageUrl} alt={product.title} />
-      </div>
+      </Link>
 
       <div className="product-card-versions">
         {product.versions.length > 1 ? (
@@ -86,7 +73,8 @@ export default function ProductCard({ product }: { product: IProduct }) {
 
       <div className="product-card-info">
         <h4 className="product-card-title">{product.title}</h4>
-        <p className="product-card-desc">{product.description}</p>
+        {product.description && <p className="product-card-desc">{product.description}</p>}
+        <p className="product-card-id">{product.id}</p>
 
         <div className="product-card-rating">
           {[1, 2, 3, 4, 5].map(star => (
@@ -105,26 +93,26 @@ export default function ProductCard({ product }: { product: IProduct }) {
 
         {product.versions.length > 0 && (
           <div className="product-card-price">
-            <b><strong>{product.versions[0].price} </strong>uah</b>
+            <b><strong>{priceText}</strong> грн</b>
           </div>
         )}
 
         {isInCart ? (
           <SiteButton
             className="product-card-button"
-            title="In cart"
+            title="До кошику"
             action={toCartClick}
           />
         ) : product.versions.length === 0 ? (
           <SiteButton
             className="product-card-button"
-            title="Price unavailable"
+            title="Ціна недоступна"
             buttonType={ButtonTypes.disabled}
           />
         ) : product.versions.length === 1 ? (
           <SiteButton
             className="product-card-button"
-            title="Buy"
+            title="Придбати"
             buttonType={ButtonTypes.primary}
             action={toCartClick}
           />
@@ -132,7 +120,7 @@ export default function ProductCard({ product }: { product: IProduct }) {
           <SiteButton
             action={toOptionsClick}
             className="product-card-button"
-            title="View options"
+            title="До опцій"
             buttonType={ButtonTypes.secondary}
           />
         )}

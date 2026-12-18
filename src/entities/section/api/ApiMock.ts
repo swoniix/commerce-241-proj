@@ -150,11 +150,10 @@ const sections: ISection[] = [
             stock: 48
           },
           {
-            id: "black",
-            titleAddon: "black",
-            imgUrl: "/laptop1.webp",
-
-            price: 16000,
+            id: "green",
+            titleAddon: "green",
+            imgUrl: "/laptop_green.jpg",
+            price: 12000,
             stock: 26,
           },
         ]
@@ -187,6 +186,164 @@ const sections: ISection[] = [
       },
       {
         id: "laptop3",
+        imageUrl: "/mac1.webp",
+        title: "Apple",
+        description: "16-Inch MacBook Pro Laptop Early 2026 with M5 Max Chip, 18-Core CPU, 40-Core GPU, 128GB Unified Memory, 2TB SSD Storage, Standard Display, 140W USB-C Power Adapter (Silver, 16-inch)",
+        rating: 5.0,
+        ratingCnt: 1,
+        salesCnt: 7,
+        versions: [
+          {
+            id: "silver",
+            titleAddon: "silver",
+            color: "#b1b1b1",
+            imgUrl: "/mac1.webp",
+            price: 24000,
+            stock: 48
+          },
+          {
+            id: "black",
+            titleAddon: "black",
+            color: "#222222",
+            imgUrl: "/mac1.webp",
+            price: 25000,
+            stock: 26,
+          }
+        ]
+      },
+      {
+        id: "laptop4",
+        imageUrl: "/laptop2.webp",
+        title: "HP 14'' Laptop, Intel N150,256GB Storage(128GB+128GB SSD),1TB Cloud Storage",
+        description: "1 Year Office 365, 2027 Edition, Copilot AI PC for Student & Office, Wi-Fi 6, Long Battery Life, Lightweight, Windows 11 Home",
+        rating: 4.9,
+        ratingCnt: 18,
+        salesCnt: 5000,
+        slug: "HP-14",
+        versions: [
+          {
+            id: "silver",
+            titleAddon: "silver",
+            imgUrl: "/laptop1.webp",
+            price: 16000,
+            stock: 48
+          },
+          {
+            id: "green",
+            titleAddon: "green",
+            imgUrl: "/laptop_green.jpg",
+            price: 12000,
+            stock: 26,
+          },
+        ]
+      },
+      {
+        id: "laptop5",
+        imageUrl: "/laptop1.webp",
+        title: "ASUS ROG Strix G16 (2025) Gaming Laptop, 16” FHD+ 16:10 165Hz/3ms, NVIDIA® GeForce RTX™ 5060, Intel® Core™ i7 Processor 14650HX, 16GB DDR5, 1TB Gen 4 SSD, Wi-Fi 7, Windows 11 Home, G615JMR-AS74",
+        description: "",
+        rating: 4.4,
+        ratingCnt: 800,
+        salesCnt: 4600,
+        versions: [
+          {
+            id: "silver",
+            titleAddon: "silver",
+            imgUrl: "/laptop2.webp",
+            price: 16000,
+            stock: 48
+          },
+          {
+            id: "black",
+            titleAddon: "black",
+            imgUrl: "/laptop2.webp",
+
+            price: 16000,
+            stock: 26,
+          }
+        ]
+      },
+      {
+        id: "laptop6",
+        imageUrl: "/mac1.webp",
+        title: "Apple",
+        description: "16-Inch MacBook Pro Laptop Early 2026 with M5 Max Chip, 18-Core CPU, 40-Core GPU, 128GB Unified Memory, 2TB SSD Storage, Standard Display, 140W USB-C Power Adapter (Silver, 16-inch)",
+        rating: 5.0,
+        ratingCnt: 1,
+        salesCnt: 7,
+        versions: [
+          {
+            id: "silver",
+            titleAddon: "silver",
+            color: "#b1b1b1",
+            imgUrl: "/mac1.webp",
+            price: 24000,
+            stock: 48
+          },
+          {
+            id: "black",
+            titleAddon: "black",
+            color: "#222222",
+            imgUrl: "/mac1.webp",
+            price: 25000,
+            stock: 26,
+          }
+        ]
+      },
+      {
+        id: "laptop7",
+        imageUrl: "/laptop1.webp",
+        title: "HP 14'' Laptop, Intel N150,256GB Storage(128GB+128GB SSD),1TB Cloud Storage",
+        description: "1 Year Office 365, 2027 Edition, Copilot AI PC for Student & Office, Wi-Fi 6, Long Battery Life, Lightweight, Windows 11 Home",
+        rating: 4.9,
+        ratingCnt: 18,
+        salesCnt: 5000,
+        slug: "HP-14",
+        versions: [
+          {
+            id: "silver",
+            titleAddon: "silver",
+            imgUrl: "/laptop1.webp",
+            price: 16000,
+            stock: 48
+          },
+          {
+            id: "green",
+            titleAddon: "green",
+            imgUrl: "/laptop_green.jpg",
+            price: 12000,
+            stock: 26,
+          },
+        ]
+      },
+      {
+        id: "laptop8",
+        imageUrl: "/laptop2.webp",
+        title: "ASUS ROG Strix G16 (2025) Gaming Laptop, 16” FHD+ 16:10 165Hz/3ms, NVIDIA® GeForce RTX™ 5060, Intel® Core™ i7 Processor 14650HX, 16GB DDR5, 1TB Gen 4 SSD, Wi-Fi 7, Windows 11 Home, G615JMR-AS74",
+        description: "",
+        rating: 4.4,
+        ratingCnt: 800,
+        salesCnt: 4600,
+        versions: [
+          {
+            id: "silver",
+            titleAddon: "silver",
+            imgUrl: "/laptop2.webp",
+            price: 16000,
+            stock: 48
+          },
+          {
+            id: "black",
+            titleAddon: "black",
+            imgUrl: "/laptop2.webp",
+
+            price: 16000,
+            stock: 26,
+          }
+        ]
+      },
+      {
+        id: "laptop9",
         imageUrl: "/mac1.webp",
         title: "Apple",
         description: "16-Inch MacBook Pro Laptop Early 2026 with M5 Max Chip, 18-Core CPU, 40-Core GPU, 128GB Unified Memory, 2TB SSD Storage, Standard Display, 140W USB-C Power Adapter (Silver, 16-inch)",

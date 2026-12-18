@@ -1,18 +1,20 @@
 import { createContext } from "react";
 import type IAppContext from "../IAppContext";
-import type ICart from "../../../entities/cart/model/ICart";
 import CartService from "../../../entities/cart/lib/CartService";
+
+const missingProvider = () => {
+    throw new Error("AppContext must be used within AppContext.Provider");
+};
 
 const AppContext = createContext<IAppContext>({
     user: undefined,
-    setUser(_) { throw "setUser Not Implemented"; },
+    setUser: missingProvider,
     isBusy: false,
-    setBusy(_) { throw "setBusy Not Implemented"; },
-    addToast(_) { throw "addToast Not Implemented"; },
+    setBusy: missingProvider,
+    addToast: missingProvider,
     activeCart: CartService.emptyCart,
-    setActiveCart: function (_: ICart): void {
-        throw new Error("Function not implemented.");
-    }
+    setActiveCart: missingProvider,
+    cartService: undefined,
 });
 
 export default AppContext;

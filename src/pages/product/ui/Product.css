@@ -3,12 +3,25 @@
   flex-direction: row;
 }
 
+.product-page-left img {
+  width: 90%;
+  margin: 0 5%;
+}
+
 .product-page-left {
   flex: 1;
 }
 
 .product-page-right {
   flex: 1;
+}
+
+.product-title {
+  font-size: 2vw;
+}
+
+.product-descrip {
+  font-size: 1.25vw;
 }
 
 .pv-container {
@@ -23,7 +36,18 @@
   border-radius: 5px;
   width: 15vw;
 }
+.pv-card-selected {
+  border-color: darkgrey;
+}
 
 .pv-card img {
   width: 90%;
+  cursor: pointer;
 }
+
+.pv-card p {
+  font-size: 1.25vw;
+  margin: .5em;
+}
+
+.pv-button {}

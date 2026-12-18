@@ -2,6 +2,7 @@
 // це утворення певного реакт вузла, який довзоляє впровадити дані при своєму створенні
 // та вилучити ці дані у довільному дочірньому елементі
 
+import type CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
 import type IUser from "../../entities/user/model/IUser";
 import type IToast from "../toast/model/IToast";
@@ -19,4 +20,5 @@ export default interface IAppContext {
   addToast(_: IToast): void,
   activeCart: ICart,
   setActiveCart(_: ICart): void,
+  cartService?: CartService,
 }

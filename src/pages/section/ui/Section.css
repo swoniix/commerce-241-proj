@@ -321,3 +321,30 @@
   scrollbar-width: thin;
   scrollbar-color: #ccc transparent;
 }
+
+.products-paginator {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.products-paginator__link {
+  display: grid;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  place-items: center;
+  border: 1px solid #d5d9d9;
+  border-radius: 6px;
+  color: #232f3e;
+  background: #fff;
+  text-decoration: none;
+}
+
+.products-paginator__link:hover,
+.products-paginator__link--active {
+  color: #fff;
+  border-color: #007185;
+  background: #007185;
+}

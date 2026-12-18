@@ -14,7 +14,7 @@ import CategoryApi from "../../entities/category/api/CategoryApi";
 import ProductCard from "../../entities/section/ui/ProductCard";
 
 export default function Selection() {
-  const { slug } = useParams();
+  const { slug, page } = useParams();
   const [section, setSection] = useState<ISection>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [categories, setCategories] = useState<ICategory[]>([]);
@@ -27,7 +27,7 @@ export default function Selection() {
     if (slug) {
       setIsLoading(true);
       SectionApi
-        .getBySlug(slug)
+        .getBySlug(slug, Number(page || 1))
         .then(setSection)
         .catch(_ => {
           setSection(undefined);
@@ -39,7 +39,7 @@ export default function Selection() {
       setIsLoading(false);
     }
 
-  }, []);
+  }, [slug, page]);
 
   useEffect(() => {
     const list = categoriesListRef.current;
@@ -84,7 +84,7 @@ export default function Selection() {
               <div className="sidebar-overlay">
                 <h2 className="results-title">{section.title}</h2>
                 <p className="results-subtitle">{section.description}</p>
-                
+
               </div>
             </div>
           </aside>
@@ -132,6 +132,25 @@ export default function Selection() {
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
+            {section.pagination && section.pagination.totalPages > 1 && (
+              <div className="products-paginator" aria-label="Pagination">
+                {Array.from({ length: section.pagination.totalPages }, (_, index) => {
+                  const pageNumber = index + 1;
+                  const isCurrentPage = pageNumber === section.pagination?.page;
+
+                  return (
+                    <Link
+                      key={pageNumber}
+                      to={`/section/${section.slug}/${pageNumber}`}
+                      className={isCurrentPage ? "products-paginator__link products-paginator__link--active" : "products-paginator__link"}
+                      aria-current={isCurrentPage ? "page" : undefined}
+                    >
+                      {pageNumber}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </section>
         </div>}
   </>;
