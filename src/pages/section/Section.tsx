@@ -168,8 +168,6 @@ export default function Selection() {
                     </Link>
                   )
                 )}
-
-
                 {section.pagination.page === section.pagination.totalPages
                   ? <span className="products-paginator__link products-paginator__link--disabled" aria-label="Следующая страница">
                     <ChevronRight />

@@ -61,6 +61,11 @@ export default function Cart() {
   const fullPrice = activeCart.items.reduce(
     (acc, ci) => acc + ci.quantity * ci.productVersion.price, 0
   )
+  const itemsCount = activeCart.items.reduce((count, ci) => count + ci.quantity, 0);
+  const discountPrice = fullPrice - activeCart.price;
+  const deliveryPrice = itemsCount * 50;
+  const isFreeDelivery = activeCart.price > 5000;
+  const totalPrice = activeCart.price + (isFreeDelivery ? 0 : deliveryPrice);
 
   return <>
     <h1>CheckOut</h1>
@@ -109,20 +114,23 @@ export default function Cart() {
       <div className="cart-summary">
         <h2>Order summary</h2>
         <div className="cart-summary-row cart-summary-subtotal">
-          <span>Hole price:</span>
-          <span>{fullPrice}</span>
+          <span>Products:</span>
+          <span>{fullPrice} грн</span>
         </div>
-        <div className="cart-summary-discount">
-          <span>Discount: </span>
-          <span>{fullPrice}</span>
+        <div className="cart-summary-row cart-summary-discount">
+          <span>Discount:</span>
+          <span>{discountPrice} грн</span>
         </div>
-        <div className='cart-summary-delivery'>
-          <span>Delivery</span>
-          <span>{150}</span>
+        <div className="cart-summary-row cart-summary-delivery">
+          <span>Delivery ({itemsCount} items):</span>
+          <span>
+            {isFreeDelivery && <s className="cart-summary-old-price">{deliveryPrice} грн</s>}
+            {isFreeDelivery ? "Free" : `${deliveryPrice} грн`}
+          </span>
         </div>
         <div className="cart-summary-row cart-summary-price">
-          <span>Summary price</span>
-          <span>{activeCart.price}</span>
+          <span>Total:</span>
+          <span>{totalPrice} грн</span>
         </div>
         <SiteButton
           action={checkOutClick} //new
