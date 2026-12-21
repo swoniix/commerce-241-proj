@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Star from "lucide-react/icons/star";
 
@@ -11,7 +11,11 @@ import "./ProductCard.css";
 export default function ProductCard({ product }: { product: IProduct }) {
   const { cartService, addToast } = useContext(AppContext);
   const navigate = useNavigate();
-  const version = product.versions[0];
+  const [selectedVersionId, setSelectedVersionId] = useState(product.versions[0]?.id);
+  const hasSelectableColorVersions = product.versions.length > 1 && Boolean(product.versions[0].color);
+  const version = hasSelectableColorVersions
+    ? product.versions.find(item => item.id === selectedVersionId) ?? product.versions[0]
+    : product.versions[0];
   const productVersion = version ? { ...version, product } : undefined;
   const isInCart = Boolean(productVersion && cartService?.isInCart(productVersion));
 
@@ -38,12 +42,14 @@ export default function ProductCard({ product }: { product: IProduct }) {
   }
 
 
-  const prices = product.versions.map(version => version.price)
-  const minPrice = Math.min(...prices)
-  const maxPrice = Math.max(...prices) //...prices - диапозон цен 1 продукта
-  const priceText = minPrice === maxPrice
-    ? `${minPrice}`
-    : `${minPrice}-${maxPrice}`;
+  const prices = product.versions.map(version => version.price);
+  const minPrice = Math.min(...prices);
+  const maxPrice = Math.max(...prices);
+  const priceText = hasSelectableColorVersions && version
+    ? `${version.price}`
+    : minPrice === maxPrice
+      ? `${minPrice}`
+      : `${minPrice}-${maxPrice}`;
 
   return (
     <div className="product-card">
@@ -52,7 +58,7 @@ export default function ProductCard({ product }: { product: IProduct }) {
       </div>
 
       <Link className="products-card-img" to={`/product/${product.slug || product.id}`} >
-        <img src={product.imageUrl} alt={product.title} />
+        <img src={version?.imgUrl || product.imageUrl} alt={product.title} />
       </Link>
 
       <div className="product-card-versions">
@@ -61,10 +67,14 @@ export default function ProductCard({ product }: { product: IProduct }) {
             <i>+{product.versions.length} options</i>
           ) : (
             product.versions.map(version => (
-              <div
+              <button
                 key={version.id}
+                type="button"
                 className="color-version"
                 style={{ backgroundColor: version.color || "transparent" }}
+                aria-label={`Выбрать версию ${version.titleAddon || version.color}`}
+                aria-pressed={version.id === selectedVersionId}
+                onClick={() => setSelectedVersionId(version.id)}
               />
             ))
           )
@@ -115,6 +125,13 @@ export default function ProductCard({ product }: { product: IProduct }) {
             title="Придбати"
             buttonType={ButtonTypes.primary}
             action={toCartClick}
+          />
+        ) : hasSelectableColorVersions ? (
+          <SiteButton
+            action={toCartClick}
+            className="product-card-button"
+            title="Придбати вибрану версію"
+            buttonType={ButtonTypes.primary}
           />
         ) : (
           <SiteButton

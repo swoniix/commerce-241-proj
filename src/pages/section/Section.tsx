@@ -21,6 +21,14 @@ export default function Selection() {
   const categoriesListRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  const totalPage = section?.pagination?.totalPages ?? 0
+  const currentPage = Number(page || 1);
+  let firstPage = 1;
+
+  if (currentPage > 3) {
+    firstPage = currentPage - 2;
+  }
+  const pagesToShow = Math.min(3, totalPage - firstPage + 1);
 
   useEffect(() => {
     CategoryApi.getAll().then(setCategories);
@@ -134,8 +142,26 @@ export default function Selection() {
             </div>
             {section.pagination && section.pagination.totalPages > 1 && (
               <div className="products-paginator" aria-label="Pagination">
-                {Array.from({ length: section.pagination.totalPages }, (_, index) => {
-                  const pageNumber = index + 1;
+                {currentPage > 1 ? (
+                  <Link
+                    className="products-paginator__link"
+                    to={`/section/${section.slug}/${currentPage - 1}`}
+                    aria-label="Предыдущая страница"
+                  >
+                    <ChevronLeft />
+                  </Link>
+                ) : (
+                  <span
+                    className="products-paginator__link products-paginator__link--disabled"
+                    aria-disabled="true"
+                    aria-label="Предыдущая страница"
+                  >
+                    <ChevronLeft />
+                  </span>
+                )}
+
+                {Array.from({ length: pagesToShow }, (_, index) => {
+                  const pageNumber = firstPage + index;
                   const isCurrentPage = pageNumber === section.pagination?.page;
 
                   return (
@@ -149,6 +175,24 @@ export default function Selection() {
                     </Link>
                   );
                 })}
+
+                {currentPage < totalPage ? (
+                  <Link
+                    className="products-paginator__link"
+                    to={`/section/${section.slug}/${currentPage + 1}`}
+                    aria-label="Следующая страница"
+                  >
+                    <ChevronRight />
+                  </Link>
+                ) : (
+                  <span
+                    className="products-paginator__link products-paginator__link--disabled"
+                    aria-disabled="true"
+                    aria-label="Следующая страница"
+                  >
+                    <ChevronRight />
+                  </span>
+                )}
               </div>
             )}
           </section>

@@ -340,6 +340,7 @@
   color: #232f3e;
   background: #fff;
   text-decoration: none;
+
 }
 
 .products-paginator__link:hover,
@@ -347,4 +348,9 @@
   color: #fff;
   border-color: #007185;
   background: #007185;
+}
+
+.products-paginator__link--disabled {
+  opacity: 0.4;
+  cursor: default;
 }
