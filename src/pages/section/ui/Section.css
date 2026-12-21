@@ -324,8 +324,9 @@
 
 .products-paginator {
   display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   margin: 24px 0;
 }
 
@@ -341,6 +342,14 @@
   background: #fff;
   text-decoration: none;
 
+}
+
+.products-paginator__dots {
+  display: grid;
+  min-width: 20px;
+  height: 36px;
+  place-items: center;
+  line-height: 1;
 }
 
 .products-paginator__link:hover,

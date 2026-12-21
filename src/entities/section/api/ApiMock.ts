@@ -124,6 +124,240 @@ const sections: ISection[] = [
           }
         ]
       },
+      {
+        id: "mask2",
+        imageUrl: "/mask.webp",
+        title: "BIODANCE Bio-Collagen Real Deep Mask for Hydrating & Plumping (4ea)",
+        description: "Overnight Hydrogel Hydrating..",
+        rating: 4.5,
+        ratingCnt: 53400,
+        salesCnt: 1000000,
+        versions: [
+          {
+            id: "maskBlue",
+            titleAddon: "Blue",
+            color: "#8ea5e1",
+            imgUrl: "/mask.webp",
+            price: 560,
+            stock: 20
+          },
+          {
+            id: "maskPurple",
+            titleAddon: "Purple",
+            color: "#af69c0",
+            imgUrl: "/mask.webp",
+            price: 560,
+            stock: 26,
+          }
+        ]
+      },
+      {
+        id: "shower-gel2",
+        imageUrl: "/showergel.webp",
+        title: "eos Shea Better Body Lotion- Vanilla Cashmere, 24-Hour Moisture, 16 fl oz",
+        description: "Natural Shea Butter & Oil, Whipped Vanilla & Caramel, Lasting Hydration, 100% Vegan & Cruelty-Free, Apply to Dry Skin",
+        rating: 4.7,
+        ratingCnt: 93400,
+        salesCnt: 98722,
+        versions: [
+          {
+            id: "shower-gel-standard",
+            titleAddon: "Standard",
+            imgUrl: "/showergel.webp",
+            price: 420,
+            stock: 25,
+          }
+        ]
+      },
+      {
+        id: "pathes2",
+        imageUrl: "/patches.webp",
+        title: "BIODANCE Hydrogel Eye Patches for Under Eye, Collagen Peptide (60 Count)",
+        description: "Under Eye Patches for Wrinkles, Smile Line Patches, Depuffing Eye Mask, Stocking Stuffers, Gifts for Women, Korean Skin Care",
+        rating: 4.6,
+        ratingCnt: 6900,
+        salesCnt: 67676,
+        versions: [
+          {
+            id: "patches-standard",
+            titleAddon: "60 Count",
+            imgUrl: "/patches.webp",
+            price: 790,
+            stock: 18,
+          }
+        ]
+      },
+      {
+        id: "cream2",
+        imageUrl: "/cream.png",
+        title: "Dr.Althea 345 Relief Cream, 0.50 Fl Oz (Ver.2 - Pack of 1)",
+        description: "PDRN, Hyaluronic Acid for Instant Hydration, Blemish, Post-Acne Vegan Face Moisturizer with Centella, Non-comedogenic",
+        rating: 4.6,
+        ratingCnt: 25900,
+        salesCnt: 30000,
+        versions: [
+          {
+            id: "cream-standard",
+            titleAddon: "0.50 fl oz",
+            imgUrl: "/cream.png",
+            price: 250,
+            stock: 30,
+          }
+        ]
+      },
+      {
+        id: "scrub2",
+        imageUrl: "/scrub.webp",
+        title: "Dove Exfoliating Body Scrub, Brown Sugar & Coconut Butter, 15 oz",
+        description: "For gentle exfoliation, buffs away dead skin while moisturizing cream leaves skin soft, smooth and radiant.",
+        rating: 4.6,
+        ratingCnt: 5100,
+        salesCnt: 20000,
+        versions: [
+          {
+            id: "scrub-standard",
+            titleAddon: "15 oz",
+            imgUrl: "/scrub.webp",
+            price: 450,
+            stock: 22,
+          }
+        ]
+      },
+      {
+        id: "serum2",
+        imageUrl: "/serum.webp",
+        title: "EQQUALBERRY NAD+ Peptide Boosting Facial Serum, 1.01 fl oz",
+        description: "Anti-Aging Serum for Sagging & Crepey Skin, Firming & Lifting for Face, Neck & Hands, NAD+, 14 Peptides, Korean Skincare",
+        rating: 4.6,
+        ratingCnt: 5100,
+        salesCnt: 20000,
+        versions: [
+          {
+            id: "serum-standard",
+            titleAddon: "1.01 fl oz",
+            imgUrl: "/serum.webp",
+            price: 980,
+            stock: 16,
+          }
+        ]
+      },
+      {
+        id: "mask3",
+        imageUrl: "/mask.webp",
+        title: "BIODANCE Bio-Collagen Real Deep Mask for Hydrating & Plumping (4ea)",
+        description: "Overnight Hydrogel Hydrating..",
+        rating: 4.5,
+        ratingCnt: 53400,
+        salesCnt: 1000000,
+        versions: [
+          {
+            id: "maskBlue",
+            titleAddon: "Blue",
+            color: "#8ea5e1",
+            imgUrl: "/mask.webp",
+            price: 560,
+            stock: 20
+          },
+          {
+            id: "maskPurple",
+            titleAddon: "Purple",
+            color: "#af69c0",
+            imgUrl: "/mask.webp",
+            price: 560,
+            stock: 26,
+          }
+        ]
+      },
+      {
+        id: "shower-gel3",
+        imageUrl: "/showergel.webp",
+        title: "eos Shea Better Body Lotion- Vanilla Cashmere, 24-Hour Moisture, 16 fl oz",
+        description: "Natural Shea Butter & Oil, Whipped Vanilla & Caramel, Lasting Hydration, 100% Vegan & Cruelty-Free, Apply to Dry Skin",
+        rating: 4.7,
+        ratingCnt: 93400,
+        salesCnt: 98722,
+        versions: [
+          {
+            id: "shower-gel-standard",
+            titleAddon: "Standard",
+            imgUrl: "/showergel.webp",
+            price: 420,
+            stock: 25,
+          }
+        ]
+      },
+      {
+        id: "pathes3",
+        imageUrl: "/patches.webp",
+        title: "BIODANCE Hydrogel Eye Patches for Under Eye, Collagen Peptide (60 Count)",
+        description: "Under Eye Patches for Wrinkles, Smile Line Patches, Depuffing Eye Mask, Stocking Stuffers, Gifts for Women, Korean Skin Care",
+        rating: 4.6,
+        ratingCnt: 6900,
+        salesCnt: 67676,
+        versions: [
+          {
+            id: "patches-standard",
+            titleAddon: "60 Count",
+            imgUrl: "/patches.webp",
+            price: 790,
+            stock: 18,
+          }
+        ]
+      },
+      {
+        id: "cream3",
+        imageUrl: "/cream.png",
+        title: "Dr.Althea 345 Relief Cream, 0.50 Fl Oz (Ver.2 - Pack of 1)",
+        description: "PDRN, Hyaluronic Acid for Instant Hydration, Blemish, Post-Acne Vegan Face Moisturizer with Centella, Non-comedogenic",
+        rating: 4.6,
+        ratingCnt: 25900,
+        salesCnt: 30000,
+        versions: [
+          {
+            id: "cream-standard",
+            titleAddon: "0.50 fl oz",
+            imgUrl: "/cream.png",
+            price: 250,
+            stock: 30,
+          }
+        ]
+      },
+      {
+        id: "scrub3",
+        imageUrl: "/scrub.webp",
+        title: "Dove Exfoliating Body Scrub, Brown Sugar & Coconut Butter, 15 oz",
+        description: "For gentle exfoliation, buffs away dead skin while moisturizing cream leaves skin soft, smooth and radiant.",
+        rating: 4.6,
+        ratingCnt: 5100,
+        salesCnt: 20000,
+        versions: [
+          {
+            id: "scrub-standard",
+            titleAddon: "15 oz",
+            imgUrl: "/scrub.webp",
+            price: 450,
+            stock: 22,
+          }
+        ]
+      },
+      {
+        id: "serum3",
+        imageUrl: "/serum.webp",
+        title: "EQQUALBERRY NAD+ Peptide Boosting Facial Serum, 1.01 fl oz",
+        description: "Anti-Aging Serum for Sagging & Crepey Skin, Firming & Lifting for Face, Neck & Hands, NAD+, 14 Peptides, Korean Skincare",
+        rating: 4.6,
+        ratingCnt: 5100,
+        salesCnt: 20000,
+        versions: [
+          {
+            id: "serum-standard",
+            titleAddon: "1.01 fl oz",
+            imgUrl: "/serum.webp",
+            price: 980,
+            stock: 16,
+          }
+        ]
+      },
     ],
   },
   {

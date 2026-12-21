@@ -21,14 +21,6 @@ export default function Selection() {
   const categoriesListRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-  const totalPage = section?.pagination?.totalPages ?? 0
-  const currentPage = Number(page || 1);
-  let firstPage = 1;
-
-  if (currentPage > 3) {
-    firstPage = currentPage - 2;
-  }
-  const pagesToShow = Math.min(3, totalPage - firstPage + 1);
 
   useEffect(() => {
     CategoryApi.getAll().then(setCategories);
@@ -78,6 +70,20 @@ export default function Selection() {
     list.scrollBy({ left: direction * list.clientWidth * 0.8, behavior: "smooth" });
   };
 
+  const currentPage = section?.pagination?.page ?? 1;
+  const totalPages = section?.pagination?.totalPages ?? 1;
+  let pages: (number | string)[] = [];
+
+  if (totalPages <= 5) {
+    pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  } else if (currentPage <= 3) {
+    pages = [1, 2, 3, "...", totalPages];
+  } else if (currentPage >= totalPages - 2) {
+    pages = [1, "...", totalPages - 2, totalPages - 1, totalPages];
+  } else {
+    pages = [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages];
+  }
+
   return <>
     {isLoading ? <div className="busy-wrapper"><img src="/loading.gif" alt="Loading..." /></div>
       : !section ? <p>Section not found</p>
@@ -99,7 +105,6 @@ export default function Selection() {
 
           <section className="selection-content">
             <div className="other-sections">
-              <h2 className="other-sections__title"></h2>
               <div className="other-sections__carousel">
                 <button
                   className="other-sections__scroll-button"
@@ -140,59 +145,38 @@ export default function Selection() {
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
-            {section.pagination && section.pagination.totalPages > 1 && (
-              <div className="products-paginator" aria-label="Pagination">
-                {currentPage > 1 ? (
-                  <Link
-                    className="products-paginator__link"
-                    to={`/section/${section.slug}/${currentPage - 1}`}
-                    aria-label="Предыдущая страница"
-                  >
-                    <ChevronLeft />
-                  </Link>
-                ) : (
-                  <span
-                    className="products-paginator__link products-paginator__link--disabled"
-                    aria-disabled="true"
-                    aria-label="Предыдущая страница"
-                  >
+            {section.pagination && (
+              <div className="products-paginator">
+                {section.pagination.page === 1
+                  ? <span className="products-paginator__link products-paginator__link--disabled" aria-label="Предыдущая страница">
                     <ChevronLeft />
                   </span>
-                )}
+                  : <Link className="products-paginator__link" to={`/section/${section.slug}/${section.pagination.page - 1}`} aria-label="Предыдущая страница">
+                    <ChevronLeft />
+                  </Link>}
 
-                {Array.from({ length: pagesToShow }, (_, index) => {
-                  const pageNumber = firstPage + index;
-                  const isCurrentPage = pageNumber === section.pagination?.page;
-
-                  return (
-                    <Link
-                      key={pageNumber}
-                      to={`/section/${section.slug}/${pageNumber}`}
-                      className={isCurrentPage ? "products-paginator__link products-paginator__link--active" : "products-paginator__link"}
-                      aria-current={isCurrentPage ? "page" : undefined}
-                    >
-                      {pageNumber}
+                {pages.map((page, i) =>
+                  page === "..." ? (
+                    <span key={`dots-${i}`} className="products-paginator__dots">...</span>
+                  ) : page === currentPage ? (
+                    <span key={page} className="products-paginator__link products-paginator__link--active">
+                      {page}
+                    </span>
+                  ) : (
+                    <Link key={page} className="products-paginator__link" to={`/section/${section.slug}/${page}`}>
+                      {page}
                     </Link>
-                  );
-                })}
+                  )
+                )}
 
-                {currentPage < totalPage ? (
-                  <Link
-                    className="products-paginator__link"
-                    to={`/section/${section.slug}/${currentPage + 1}`}
-                    aria-label="Следующая страница"
-                  >
-                    <ChevronRight />
-                  </Link>
-                ) : (
-                  <span
-                    className="products-paginator__link products-paginator__link--disabled"
-                    aria-disabled="true"
-                    aria-label="Следующая страница"
-                  >
+
+                {section.pagination.page === section.pagination.totalPages
+                  ? <span className="products-paginator__link products-paginator__link--disabled" aria-label="Следующая страница">
                     <ChevronRight />
                   </span>
-                )}
+                  : <Link className="products-paginator__link" to={`/section/${section.slug}/${section.pagination.page + 1}`} aria-label="Следующая страница">
+                    <ChevronRight />
+                  </Link>}
               </div>
             )}
           </section>

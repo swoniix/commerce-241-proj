@@ -7,16 +7,21 @@ export default class SectionApi {
   static getBySlug(slug: string, page: number = 1, pageSize: number = 3): Promise<ISection> {
     return new Promise((resolve, reject) => {
       const cachedSection = SectionApi.#cache[slug];
-      const paginate = (section: ISection): ISection => ({
-        ...section,
-        products: section.products.slice((page - 1) * pageSize, page * pageSize),
-        pagination: {
-          page,
-          pageSize,
-          totalItems: section.products.length,
-          totalPages: Math.ceil(section.products.length / pageSize),
-        },
-      });
+      const paginate = (section: ISection): ISection => {
+        const startIndex = pageSize * (page - 1);
+        const endIndex = pageSize * page;
+
+        return {
+          ...section,
+          products: section.products.slice(startIndex, endIndex),
+          pagination: {
+            page,
+            pageSize,
+            totalItems: section.products.length,
+            totalPages: Math.ceil(section.products.length / pageSize),
+          },
+        };
+      };
 
       if (cachedSection) {
         resolve(paginate(cachedSection));
