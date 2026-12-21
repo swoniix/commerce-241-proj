@@ -7,15 +7,16 @@ const ButtonTypes = {
 } as const;
 type ButtonTypes = typeof ButtonTypes[keyof typeof ButtonTypes]
 
-function SiteButton({ buttonType, title, action, className }:
+function SiteButton({ buttonType, title, action, className, disabled }:
   {
     buttonType?: ButtonTypes,
     title: string,
     action?: () => void,
     className?: string,
+    disabled?: boolean,
   }) {
   buttonType ??= ButtonTypes.primary
-  return <button type="button" className={`site-button site-button-${buttonType} ${className ?? ""}`}
+  return <button type="button" disabled={disabled} className={`site-button site-button-${buttonType} ${className ?? ""}`}
     onClick={() => { if (action) action() }}>
 
     {title}

@@ -1,13 +1,16 @@
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import AppContext from "../../features/context/lib/AppContext"
 import "./ui/Cart.css"
 import type ICartItem from "../../entities/cart/model/ICartItem";
 import CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
-import { SiteButton } from "../../features/site_button/SiteButton";
+import { ButtonTypes, SiteButton } from "../../features/site_button/SiteButton";
 import { Link } from "react-router-dom";
 export default function Cart() {
-  const { activeCart, setActiveCart, addToast } = useContext(AppContext)
+  const { activeCart, setActiveCart, addToast, user } = useContext(AppContext)
+  const [customerName, setCustomerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [address, setAddress] = useState("");
 
   const decClick = (ci: ICartItem) => {
     if (ci.quantity <= 1) return;
@@ -66,6 +69,16 @@ export default function Cart() {
   const deliveryPrice = itemsCount * 50;
   const isFreeDelivery = activeCart.price > 5000;
   const totalPrice = activeCart.price + (isFreeDelivery ? 0 : deliveryPrice);
+  const cleanPhone = phone.replace(/[\s()-]/g, "");
+  const isPhoneValid = /^(\+380\d{9}|0\d{9})$/.test(cleanPhone);
+  const isCustomerFormValid =
+    customerName.trim() !== "" && isPhoneValid && address.trim() !== "";
+  const canPlaceOrder = Boolean(user) || isCustomerFormValid;
+
+  const placeOrderClick = () => {
+    if (!canPlaceOrder) return;
+    checkOutClick();
+  };
 
   return <>
     <h1>CheckOut</h1>
@@ -132,9 +145,39 @@ export default function Cart() {
           <span>Total:</span>
           <span>{totalPrice} грн</span>
         </div>
+        {!user && (
+          <div className="cart-customer-form">
+            <h3>Customer details</h3>
+            <input
+              type="text"
+              placeholder="Full name"
+              value={customerName}
+              onChange={event => setCustomerName(event.target.value)}
+            />
+            <input
+              type="tel"
+              placeholder="Phone number"
+              value={phone}
+              onChange={event => setPhone(event.target.value)}
+            />
+            {phone && !isPhoneValid && (
+              <small className="cart-form-error">Enter a valid phone number</small>
+            )}
+            <input
+              type="text"
+              placeholder="Delivery address"
+              value={address}
+              onChange={event => setAddress(event.target.value)}
+            />
+            <Link to="/auth">Sign in</Link>
+          </div>
+        )}
         <SiteButton
-          action={checkOutClick} //new
-          title="Buy" />
+          action={placeOrderClick}
+          title="Place order"
+          buttonType={canPlaceOrder ? ButtonTypes.primary : ButtonTypes.disabled}
+          disabled={!canPlaceOrder}
+        />
       </div>
 
       {/* <p>Items: {activeCart.items.reduce((count, item) => count + item.quantity, 0)}</p>
