@@ -4,11 +4,16 @@ import { ButtonTypes, SiteButton } from "../../features/site_button/SiteButton";
 
 export default function About() {
   const { addToast } = useContext(AppContext);
+  const { showModal } = useContext(AppContext);
 
   const onPrimaryClick = () => {
-    addToast({
-      message: "Default toast " + Math.random(),
-      id: undefined
+    // addToast({
+    //   message: "Default toast " + Math.random(),
+    //   id: undefined
+    // });
+    showModal({
+      title: "This is modal - head light",
+      message: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Laboriosam, repellat deserunt optio quam minus fuga sequi ullam pariatur praesentium quo ipsam expedita placeat a recusandae rem ab, velit, quaerat non.",
     });
   };
 

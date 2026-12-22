@@ -15,6 +15,7 @@ const AppContext = createContext<IAppContext>({
     activeCart: CartService.emptyCart,
     setActiveCart: missingProvider,
     cartService: undefined,
+    showModal: missingProvider,
 });
 
 export default AppContext;

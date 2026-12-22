@@ -4,7 +4,7 @@ import sections from "./ApiMock";
 export default class SectionApi {
   static #cache: Record<string, ISection> = {};
 
-  static getBySlug(slug: string, page: number = 1, pageSize: number = 3): Promise<ISection> {
+  static getBySlug(slug: string, page: number = 1, pageSize: number = 4): Promise<ISection> {
     return new Promise((resolve, reject) => {
       const cachedSection = SectionApi.#cache[slug];
       const paginate = (section: ISection): ISection => {

@@ -5,6 +5,7 @@
 import type CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
 import type IUser from "../../entities/user/model/IUser";
+import type IModal from "../toast/modal/model/IModal";
 import type IToast from "../toast/model/IToast";
 
 // 2) оскільки TS типізовний, дані, що вносяться до контексту також мають бути типізованими
@@ -21,4 +22,5 @@ export default interface IAppContext {
   activeCart: ICart,
   setActiveCart(_: ICart): void,
   cartService?: CartService,
+  showModal(_:IModal|undefined):void,
 }
