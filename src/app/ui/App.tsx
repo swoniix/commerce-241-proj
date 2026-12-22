@@ -8,7 +8,7 @@ import type IToast from "../../features/toast/model/IToast";
 import CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
 import Modal from "./Modal";
-import type IModal from "../../features/toast/modal/model/IModal";
+import type IModal from "../../features/modal/model/IModal";
 
 
 export default function App() {

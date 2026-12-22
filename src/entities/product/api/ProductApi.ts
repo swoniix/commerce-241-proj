@@ -5,7 +5,7 @@ import type IProduct from "../../section/model/IProduct";
 //імітація роботи з реальним апі :3
 export default class ProductApi {
   static getBySlugOrId(slugOrId: string): Promise<IProduct | undefined> {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       setTimeout(
         () => {
           for (const section of sections) {

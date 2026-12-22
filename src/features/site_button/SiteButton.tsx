@@ -5,11 +5,11 @@ const ButtonTypes = {
   danger: "danger",
   disabled: "disabled"
 } as const;
-type ButtonTypes = typeof ButtonTypes[keyof typeof ButtonTypes]
+export type ButtonType = typeof ButtonTypes[keyof typeof ButtonTypes]
 
 function SiteButton({ buttonType, title, action, className, disabled }:
   {
-    buttonType?: ButtonTypes,
+    buttonType?: ButtonType,
     title: string,
     action?: () => void,
     className?: string,
