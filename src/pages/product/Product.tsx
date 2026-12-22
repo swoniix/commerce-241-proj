@@ -80,7 +80,16 @@ export default function Product() {
                   action={() => buyClick(pv)} />
               </div>)}
           </div>
-          : product.versions[0] && <SiteButton title={isVersionInCart(product.versions[0]) ? "In cart" : "Buy"} className="pv-button" action={() => buyClick(product.versions[0])} />}
+          : product.versions[0] && (
+            <div className="pv-single">
+              <b className="pv-single-price">{product.versions[0].price} uah</b>
+              <SiteButton
+                title={isVersionInCart(product.versions[0]) ? "In cart" : "Buy"}
+                className="pv-button"
+                action={() => buyClick(product.versions[0])}
+              />
+            </div>
+          )}
       </div>
     </div>
   </>;

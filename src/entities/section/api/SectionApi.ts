@@ -8,17 +8,19 @@ export default class SectionApi {
     return new Promise((resolve, reject) => {
       const cachedSection = SectionApi.#cache[slug];
       const paginate = (section: ISection): ISection => {
-        const startIndex = pageSize * (page - 1);
-        const endIndex = pageSize * page;
+        const totalPages = Math.ceil(section.products.length / pageSize);
+        const currentPage = Math.max(1, Math.min(page, totalPages || 1));
+        const startIndex = pageSize * (currentPage - 1);
+        const endIndex = pageSize * currentPage;
 
         return {
           ...section,
           products: section.products.slice(startIndex, endIndex),
           pagination: {
-            page,
+            page: currentPage,
             pageSize,
             totalItems: section.products.length,
-            totalPages: Math.ceil(section.products.length / pageSize),
+            totalPages,
           },
         };
       };

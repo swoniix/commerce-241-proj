@@ -145,9 +145,9 @@ export default function Selection() {
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
-            {section.pagination && (
+            {section.pagination && section.pagination.totalPages > 1 && (
               <div className="products-paginator">
-                {section.pagination.page === 1
+                {section.pagination.page <= 1
                   ? <span className="products-paginator__link products-paginator__link--disabled" aria-label="Предыдущая страница">
                     <ChevronLeft />
                   </span>
@@ -168,7 +168,7 @@ export default function Selection() {
                     </Link>
                   )
                 )}
-                {section.pagination.page === section.pagination.totalPages
+                {section.pagination.page >= section.pagination.totalPages
                   ? <span className="products-paginator__link products-paginator__link--disabled" aria-label="Следующая страница">
                     <ChevronRight />
                   </span>
