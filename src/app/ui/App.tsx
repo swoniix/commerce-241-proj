@@ -9,6 +9,8 @@ import CartService from "../../entities/cart/lib/CartService";
 import type ICart from "../../entities/cart/model/ICart";
 import Modal from "./Modal";
 import type IModal from "../../features/modal/model/IModal";
+import themeLight from "./IThemeLight";
+import type ITheme from "../../features/theme/model/ITheme";
 
 
 export default function App() {
@@ -17,6 +19,7 @@ export default function App() {
   const [cart, setCart] = useState<ICart>(CartService.emptyCart);
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
   const [modal, setModal] = useState<IModal>()
+  const [theme, setTheme] = useState<ITheme>(themeLight);
 
 
   const addToast = (toast: IToast): void => {
@@ -61,9 +64,11 @@ export default function App() {
   }, [cart]);
   const cartService = new CartService(cart, setCart);
 
-  return <AppContext.Provider value={{ showModal: setModal, cartService, activeCart: cart, setActiveCart: setCart, addToast, user, setUser, isBusy, setBusy }}>
-    <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
-    {modal && <Modal modal={modal} setModal={setModal} />}
+  return <AppContext.Provider value={{ theme, setTheme, showModal: setModal, cartService, activeCart: cart, setActiveCart: setCart, addToast, user, setUser, isBusy, setBusy }}>
+    <div data-theme={theme === themeLight ? "light" : "dark"} style={{ display: "flex", flexDirection: "column", minHeight: "100vh", backgroundColor: theme.colorScheme.surface, color: theme.colorScheme.onSurface }}>
+      <Router toastQueue={toastQueue} setToastQueue={setToastQueue} />
+      {modal && <Modal modal={modal} setModal={setModal} />}
+    </div>
   </AppContext.Provider>;
 }
 

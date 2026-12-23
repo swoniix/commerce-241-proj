@@ -7,6 +7,7 @@ import type ICart from "../../entities/cart/model/ICart";
 import type IUser from "../../entities/user/model/IUser";
 import type IModal from "../modal/model/IModal";
 import type IToast from "../toast/model/IToast";
+import type ITheme from "../theme/model/ITheme";
 
 // 2) оскільки TS типізовний, дані, що вносяться до контексту також мають бути типізованими
 // для цього ми описуваємо інтерфейс
@@ -14,6 +15,8 @@ import type IToast from "../toast/model/IToast";
 
 
 export default interface IAppContext {
+  theme?: ITheme,
+  setTheme(_: ITheme): void,
   user?: IUser,
   setUser(_: IUser | undefined): void,
   isBusy: boolean,

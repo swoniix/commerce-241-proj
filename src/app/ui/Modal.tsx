@@ -1,6 +1,8 @@
 import { SiteButton } from "../../features/site_button/SiteButton";
 import type IModal from "../../features/modal/model/IModal";
 import "./Modal.css";
+import { useContext } from "react";
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function Modal({
   modal,
@@ -9,6 +11,7 @@ export default function Modal({
   modal: IModal;
   setModal: (modal: IModal | undefined) => void;
 }) {
+  const { theme } = useContext(AppContext)
   const closeClick = () => setModal(undefined);
   const bgClick = () => {
     if (modal.isCancellable) {
@@ -16,7 +19,7 @@ export default function Modal({
     }
   }
   return (
-    <div className="app-modal" onClick={bgClick}>
+    <div style={{ backgroundColor: theme?.colorScheme.surfaceDim }} className="app-modal" onClick={bgClick}>
       <div className="app-modal-content" onClick={e => e.stopPropagation()}>
         <span onClick={closeClick} className="material-symbols-outlined app-modal-close">
           close

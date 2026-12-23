@@ -7,6 +7,8 @@ const missingProvider = () => {
 };
 
 const AppContext = createContext<IAppContext>({
+    theme: undefined,
+    setTheme: missingProvider,
     user: undefined,
     setUser: missingProvider,
     isBusy: false,

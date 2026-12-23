@@ -54,10 +54,10 @@ export default function About() {
   return (
     <>
       <h1>ITSTEP University</h1>
-      <SiteButton action={onPrimaryClick} title="Button" buttonType={ButtonTypes.primary} />
-      <SiteButton action={onSecondaryClick} title="Button" buttonType={ButtonTypes.secondary} />
-      <SiteButton title="Button" buttonType={ButtonTypes.disabled} disabled />
-      <SiteButton action={onDangerClick} title="Button" buttonType={ButtonTypes.danger} />
+      <SiteButton action={onPrimaryClick} title="Primary" buttonType={ButtonTypes.primary} />
+      <SiteButton action={onSecondaryClick} title="Secondary" buttonType={ButtonTypes.secondary} />
+      <SiteButton title="Disabled" buttonType={ButtonTypes.disabled} disabled />
+      <SiteButton action={onDangerClick} title="Danger" buttonType={ButtonTypes.danger} />
     </>
   );
 }

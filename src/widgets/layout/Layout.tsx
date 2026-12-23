@@ -5,12 +5,16 @@ import AppContext from "../../features/context/lib/AppContext";
 import type IToast from "../../features/toast/model/IToast";
 import React from "react";
 import { CircleAlert, Info } from "lucide-react";
+import { SiteButton } from "../../features/site_button/SiteButton";
+import themeLight from "../../app/ui/IThemeLight";
+import themeDark from "../../app/ui/ThemeDark";
 
 export default function Layout(
   { toastQueue, setToastQueue }:
     { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }) {
 
-  const { isBusy, user, activeCart: contextCart } = useContext(AppContext);
+  const { isBusy, user, activeCart: contextCart, theme, setTheme } = useContext(AppContext);
+  const isDarkTheme = theme === themeDark;
   const cart = contextCart ?? { items: [], price: 0 };
   const cartCount = cart.items.reduce((total, item) => total + item.quantity, 0);
   const [shownToast, setShownToast] = useState<IToast | undefined>();
@@ -48,6 +52,11 @@ export default function Layout(
         </nav>
 
         <div className="nav-actions">
+          <SiteButton
+            className="theme-toggle"
+            title={isDarkTheme ? "Light theme" : "Dark theme"}
+            action={() => setTheme(isDarkTheme ? themeLight : themeDark)}
+          />
           <Link to="/" ><span className="material-symbols-outlined">search</span></Link> {" "}
           <Link to="/" >
             <span className="material-symbols-outlined">
@@ -72,7 +81,7 @@ export default function Layout(
         </div>
 
       </header >
-      < main >
+      < main style={{ backgroundColor: theme?.colorScheme.surface, color: theme?.colorScheme.onSurface }}>
         <Outlet />
       </main >
       <footer>
