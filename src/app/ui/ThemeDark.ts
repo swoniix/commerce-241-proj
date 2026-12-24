@@ -1,4 +1,5 @@
 import type ITheme from "../../features/theme/model/ITheme";
+import typographyNunito from "./Typography";
 
 const themeDark: ITheme = {
   colorScheme: {
@@ -15,7 +16,7 @@ const themeDark: ITheme = {
     error: "#932717",
     onError: "#FBFBFB",
   },
-  typography: {},
+  typography: typographyNunito,
 };
 
 export default themeDark;

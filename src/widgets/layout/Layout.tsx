@@ -5,16 +5,17 @@ import AppContext from "../../features/context/lib/AppContext";
 import type IToast from "../../features/toast/model/IToast";
 import React from "react";
 import { CircleAlert, Info } from "lucide-react";
-import { SiteButton } from "../../features/site_button/SiteButton";
 import themeLight from "../../app/ui/IThemeLight";
 import themeDark from "../../app/ui/ThemeDark";
+import typographyNunito, { typographyPlayfair } from "../../app/ui/Typography";
 
 export default function Layout(
   { toastQueue, setToastQueue }:
     { toastQueue: IToast[], setToastQueue: React.Dispatch<React.SetStateAction<IToast[]>> }) {
 
   const { isBusy, user, activeCart: contextCart, theme, setTheme } = useContext(AppContext);
-  const isDarkTheme = theme === themeDark;
+  const isDarkTheme = theme?.colorScheme.surface === themeDark.colorScheme.surface;
+  const isPlayfair = theme?.typography.bodyMedium.fontFamily?.includes("Playfair") ?? false;
   const cart = contextCart ?? { items: [], price: 0 };
   const cartCount = cart.items.reduce((total, item) => total + item.quantity, 0);
   const [shownToast, setShownToast] = useState<IToast | undefined>();
@@ -39,7 +40,7 @@ export default function Layout(
   return (
     <>
       <div className="sale-container"> ORDER ONLINE TODAY </div>
-      <header className="site-header">
+      <header className="site-header" style={theme?.typography.bodyMedium}>
         <Link to="" className="logo">
           Luma
         </Link>
@@ -52,11 +53,28 @@ export default function Layout(
         </nav>
 
         <div className="nav-actions">
-          <SiteButton
-            className="theme-toggle"
-            title={isDarkTheme ? "Light theme" : "Dark theme"}
-            action={() => setTheme(isDarkTheme ? themeLight : themeDark)}
-          />
+          <div className="site-settings" aria-label="Display settings">
+            <button
+              type="button"
+              className="site-settings-button material-symbols-outlined"
+              title={isDarkTheme ? "Switch to light theme" : "Switch to dark theme"}
+              aria-label={isDarkTheme ? "Switch to light theme" : "Switch to dark theme"}
+              onClick={() => setTheme({ ...(isDarkTheme ? themeLight : themeDark), typography: theme?.typography ?? typographyNunito })}
+            >
+              {isDarkTheme ? "light_mode" : "dark_mode"}
+            </button>
+            <button
+              type="button"
+              className={`site-settings-button material-symbols-outlined${isPlayfair ? " site-settings-button--active" : ""}`}
+              title={isPlayfair ? "Switch to Nunito font" : "Switch to Playfair font"}
+              aria-label={isPlayfair ? "Switch to Nunito font" : "Switch to Playfair font"}
+              aria-pressed={isPlayfair}
+              onClick={() => theme && setTheme({ ...theme, typography: isPlayfair ? typographyNunito : typographyPlayfair })}
+            >
+              custom_typography
+            </button>
+          </div>
+
           <Link to="/" ><span className="material-symbols-outlined">search</span></Link> {" "}
           <Link to="/" >
             <span className="material-symbols-outlined">
@@ -81,10 +99,10 @@ export default function Layout(
         </div>
 
       </header >
-      < main style={{ backgroundColor: theme?.colorScheme.surface, color: theme?.colorScheme.onSurface }}>
+      <main style={{ backgroundColor: theme?.colorScheme.surface, color: theme?.colorScheme.onSurface, ...theme?.typography.bodyMedium }}>
         <Outlet />
       </main >
-      <footer>
+      <footer style={theme?.typography.bodySmall}>
         <nav>
           <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>

@@ -10,7 +10,6 @@
 }
 
 body {
-  font-family: Georgia;
   margin: 0;
   padding: 0;
   border: none;
@@ -78,10 +77,37 @@ body {
   gap: 1rem;
 }
 
-.theme-toggle {
-  padding: 0.4rem 0.6rem;
-  font-size: 0.8rem;
-  white-space: nowrap;
+.site-settings {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.site-settings-button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: whitesmoke;
+  cursor: pointer;
+}
+
+.site-settings-button:hover,
+.site-settings-button:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+}
+
+.site-settings-button--active {
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .nav-actions a {
@@ -130,7 +156,7 @@ body {
   border-radius: 50%;
   background-color: rgb(122, 31, 43);
   color: whitesmoke;
-  font: 700 0.65rem/1 Arial, sans-serif;
+  /* font: 700 0.65rem/1 Arial, sans-serif; */
 }
 
 .nav-user-avatar {
